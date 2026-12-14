@@ -21,6 +21,73 @@
   var $$ = function (sel, root) { return Array.prototype.slice.call((root || d).querySelectorAll(sel)); };
 
   /* ---------------------------------------------------------
+     언어: html[lang] 으로 문구를 고릅니다 (ko / ja).
+     --------------------------------------------------------- */
+  var LANG = (d.documentElement.getAttribute('lang') || 'ko').toLowerCase().indexOf('ja') === 0 ? 'ja' : 'ko';
+
+  var I18N = {
+    ko: {
+      navOpen: '메뉴 열기',
+      navClose: '메뉴 닫기',
+      tabLabels: { all: '전체', b2b: 'B2B·제안', global: '글로벌·번역·커리어', web: '웹·마케팅·자동화', data: '데이터·리서치' },
+      tabNote: function (label, n) { return label + ' ' + n + '개 항목'; },
+      errName: '이름을 입력해 주세요.',
+      errContactEmpty: '연락받으실 이메일 또는 전화번호를 입력해 주세요.',
+      errContactForm: '이메일 또는 전화번호 형식을 확인해 주세요.',
+      errService: '희망 서비스를 선택해 주세요.',
+      errAgree: '동의가 필요합니다.',
+      summaryTitle: '[비즈크래프트 무료 1차 진단 문의]',
+      fName: '이름', fOrg: '회사·소속', fContact: '연락처', fService: '희망 서비스', fBudget: '예산대', fMemo: '요청사항', fDate: '접수일',
+      unset: '미정', dash: '—',
+      copy: '요약 복사', copied: '복사되었습니다',
+      sending: '보내는 중…',
+      mailSubject: '[비즈크래프트] 무료 1차 진단 문의 — ',
+      submitLabel: '진단 문의 보내기',
+      modalNoEndpointTitle: '문의 내용이 정리되었습니다',
+      modalNoEndpointDesc: '아래 요약을 복사해 전달해 주시면 접수됩니다. 전송 채널이 연결되면 이 화면에서 바로 발송됩니다.',
+      modalNoEndpointNote: '복사한 내용을 문자·카카오톡으로 보내주셔도 접수됩니다.',
+      modalOkTitle: '문의가 접수되었습니다',
+      modalOkDesc: '확인하는 대로 답변드리겠습니다. 보낸 내용을 아래에 다시 정리해 두었습니다.',
+      modalOkNote: '영업일 기준으로 순차 회신드립니다.',
+      modalFailTitle: '전송이 완료되지 않았습니다',
+      modalFailDesc: '아래 버튼으로 메일 앱에서 바로 보내주시면 접수됩니다.',
+      modalFailNote: function (email) { return '메일 앱이 열리지 않으면 요약을 복사해 ' + email + ' 으로 보내주세요.'; },
+      locale: 'ko-KR',
+      payloadKeys: { name: '이름', org: '회사·소속', contact: '연락처', service: '희망 서비스', budget: '예산대', memo: '요청사항', page: '접수 페이지' }
+    },
+    ja: {
+      navOpen: 'メニューを開く',
+      navClose: 'メニューを閉じる',
+      tabLabels: { all: 'すべて', b2b: 'B2B・提案', global: 'グローバル・翻訳・キャリア', web: 'Web・マーケティング・自動化', data: 'データ・リサーチ' },
+      tabNote: function (label, n) { return label + ' ' + n + '件'; },
+      errName: 'お名前をご入力ください。',
+      errContactEmpty: 'ご連絡先（メールアドレスまたは電話番号）をご入力ください。',
+      errContactForm: 'メールアドレスまたは電話番号の形式をご確認ください。',
+      errService: 'ご希望のサービスを選択してください。',
+      errAgree: '同意が必要です。',
+      summaryTitle: '【ビズクラフト 無料初回診断のお問い合わせ】',
+      fName: 'お名前', fOrg: '会社・所属', fContact: 'ご連絡先', fService: 'ご希望のサービス', fBudget: 'ご予算', fMemo: 'ご要望', fDate: '受付日',
+      unset: '未定', dash: '—',
+      copy: '内容をコピー', copied: 'コピーしました',
+      sending: '送信中…',
+      mailSubject: '[ビズクラフト] 無料初回診断のお問い合わせ — ',
+      submitLabel: '診断を申し込む',
+      modalNoEndpointTitle: 'お問い合わせ内容を整理しました',
+      modalNoEndpointDesc: '下の内容をコピーしてお送りいただければ受け付けます。送信経路がつながるとこの画面からそのまま送信されます。',
+      modalNoEndpointNote: 'コピーした内容をメッセージアプリでお送りいただいても受け付けます。',
+      modalOkTitle: 'お問い合わせを受け付けました',
+      modalOkDesc: '確認のうえ、順次ご返信いたします。送信内容を以下に整理しました。',
+      modalOkNote: '営業日を目安に順次ご返信いたします。',
+      modalFailTitle: '送信が完了しませんでした',
+      modalFailDesc: '下のボタンからメールアプリでそのまま送信いただければ受け付けます。',
+      modalFailNote: function (email) { return 'メールアプリが開かない場合は、内容をコピーして ' + email + ' までお送りください。'; },
+      locale: 'ja-JP',
+      payloadKeys: { name: 'お名前', org: '会社・所属', contact: 'ご連絡先', service: 'ご希望のサービス', budget: 'ご予算', memo: 'ご要望', page: '送信ページ' }
+    }
+  };
+  var T = I18N[LANG];
+
+  /* ---------------------------------------------------------
      헤더 스크롤 상태
      --------------------------------------------------------- */
   var header = $('#siteHeader');
@@ -39,12 +106,12 @@
   var closeNav = function () {
     header.classList.remove('nav-open');
     navToggle.setAttribute('aria-expanded', 'false');
-    navToggle.setAttribute('aria-label', '메뉴 열기');
+    navToggle.setAttribute('aria-label', T.navOpen);
   };
   navToggle.addEventListener('click', function () {
     var open = header.classList.toggle('nav-open');
     navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-    navToggle.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
+    navToggle.setAttribute('aria-label', open ? T.navClose : T.navOpen);
   });
   $$('a', nav).forEach(function (a) { a.addEventListener('click', closeNav); });
   window.addEventListener('resize', function () {
@@ -61,7 +128,7 @@
   var allCards = $$('.svc');
   var cards = allCards.filter(function (c) { return !c.classList.contains('svc-cta'); });
   var note = $('#tabsNote');
-  var LABEL = { all: '전체', b2b: 'B2B·제안', global: '글로벌·번역·커리어', web: '웹·마케팅·자동화', data: '데이터·리서치' };
+  var LABEL = T.tabLabels;
 
   // 탭별 개수는 마크업에서 계산해 항상 실제와 맞춥니다.
   $$('[data-count]').forEach(function (el) {
@@ -85,7 +152,7 @@
       t.classList.toggle('is-active', active);
       t.setAttribute('aria-pressed', active ? 'true' : 'false');
     });
-    if (note) note.textContent = LABEL[key] + ' ' + shown + '개 항목';
+    if (note) note.textContent = T.tabNote(LABEL[key], shown);
   }
 
   tabs.forEach(function (tab, i) {
@@ -205,20 +272,20 @@
     var contact = $('#fContact');
     var agree = $('#fAgree');
 
-    if (!name.value.trim()) { setError(name, '이름을 입력해 주세요.'); ok = false; }
+    if (!name.value.trim()) { setError(name, T.errName); ok = false; }
     else setError(name, '');
 
     var c = contact.value.trim();
-    if (!c) { setError(contact, '연락받으실 이메일 또는 전화번호를 입력해 주세요.'); ok = false; }
+    if (!c) { setError(contact, T.errContactEmpty); ok = false; }
     else if (!EMAIL.test(c) && !PHONE.test(c.replace(/[()]/g, ''))) {
-      setError(contact, '이메일 또는 전화번호 형식을 확인해 주세요.'); ok = false;
+      setError(contact, T.errContactForm); ok = false;
     } else setError(contact, '');
 
-    if (!serviceSelect.value) { setError(serviceSelect, '희망 서비스를 선택해 주세요.'); ok = false; }
+    if (!serviceSelect.value) { setError(serviceSelect, T.errService); ok = false; }
     else setError(serviceSelect, '');
 
     if (!agree.checked) {
-      $('#eAgree').textContent = '동의가 필요합니다.';
+      $('#eAgree').textContent = T.errAgree;
       agree.closest('.field').classList.add('invalid');
       ok = false;
     } else {
@@ -229,16 +296,16 @@
   }
 
   function buildSummary() {
-    var val = function (id) { return ($(id).value || '').trim() || '—'; };
+    var val = function (id) { return ($(id).value || '').trim() || T.dash; };
     var lines = [
-      '[비즈크래프트 무료 1차 진단 문의]',
-      '이름: ' + val('#fName'),
-      '회사·소속: ' + val('#fOrg'),
-      '연락처: ' + val('#fContact'),
-      '희망 서비스: ' + (serviceSelect.value || '—'),
-      '예산대: ' + (($('#fBudget').value || '').trim() || '미정'),
-      '요청사항: ' + val('#fMemo'),
-      '접수일: ' + new Date().toLocaleDateString('ko-KR', { year: 'numeric', month: 'long', day: 'numeric' })
+      T.summaryTitle,
+      T.fName + ': ' + val('#fName'),
+      T.fOrg + ': ' + val('#fOrg'),
+      T.fContact + ': ' + val('#fContact'),
+      T.fService + ': ' + (serviceSelect.value || T.dash),
+      T.fBudget + ': ' + (($('#fBudget').value || '').trim() || T.unset),
+      T.fMemo + ': ' + val('#fMemo'),
+      T.fDate + ': ' + new Date().toLocaleDateString(T.locale, { year: 'numeric', month: 'long', day: 'numeric' })
     ];
     return lines.join('\n');
   }
@@ -273,8 +340,8 @@
 
   copyBtn.addEventListener('click', function () {
     var done = function () {
-      copyBtn.textContent = '복사되었습니다';
-      window.setTimeout(function () { copyBtn.textContent = '요약 복사'; }, 1800);
+      copyBtn.textContent = T.copied;
+      window.setTimeout(function () { copyBtn.textContent = T.copy; }, 1800);
     };
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(lastSummary).then(done, fallbackCopy);
@@ -306,42 +373,43 @@
     mailtoFallback.hidden = true;
 
     var btn = $('button[type="submit"]', form);
+    var btnHTML = btn.innerHTML;
     btn.disabled = true;
-    btn.textContent = '보내는 중…';
+    btn.textContent = T.sending;
 
     function done() {
       btn.disabled = false;
-      btn.innerHTML = '진단 문의 보내기<span class="arr" aria-hidden="true">→</span>';
+      btn.innerHTML = btnHTML;
     }
 
     // 이메일 폴백(mailto) 링크를 미리 만들어 둡니다.
     var contact = $('#fContact').value.trim();
-    var mailSubject = '[비즈크래프트] 무료 1차 진단 문의 — ' + $('#fName').value.trim();
+    var mailSubject = T.mailSubject + $('#fName').value.trim();
     mailtoFallback.href = 'mailto:' + CONFIG.contactEmail +
       '?subject=' + encodeURIComponent(mailSubject) +
       '&body=' + encodeURIComponent(lastSummary);
 
     if (!CONFIG.formEndpoint) {
-      modalTitle.textContent = '문의 내용이 정리되었습니다';
-      modalDesc.textContent = '아래 요약을 복사해 전달해 주시면 접수됩니다. 전송 채널이 연결되면 이 화면에서 바로 발송됩니다.';
-      modalNote.textContent = '복사한 내용을 문자·카카오톡으로 보내주셔도 접수됩니다.';
+      modalTitle.textContent = T.modalNoEndpointTitle;
+      modalDesc.textContent = T.modalNoEndpointDesc;
+      modalNote.textContent = T.modalNoEndpointNote;
       done();
       openModal();
       return;
     }
 
-    var payload = {
-      '이름': $('#fName').value.trim(),
-      '회사·소속': $('#fOrg').value.trim() || '—',
-      '연락처': contact,
-      '희망 서비스': serviceSelect.value,
-      '예산대': $('#fBudget').value || '미정',
-      '요청사항': $('#fMemo').value.trim() || '—',
-      '접수 페이지': location.href,
-      _subject: mailSubject,
-      _template: 'table',
-      _captcha: 'false'
-    };
+    var K = T.payloadKeys;
+    var payload = {};
+    payload[K.name] = $('#fName').value.trim();
+    payload[K.org] = $('#fOrg').value.trim() || T.dash;
+    payload[K.contact] = contact;
+    payload[K.service] = serviceSelect.value;
+    payload[K.budget] = $('#fBudget').value || T.unset;
+    payload[K.memo] = $('#fMemo').value.trim() || T.dash;
+    payload[K.page] = location.href;
+    payload._subject = mailSubject;
+    payload._template = 'table';
+    payload._captcha = 'false';
     if (EMAIL.test(contact)) payload._replyto = contact;
 
     fetch(CONFIG.formEndpoint, {
@@ -355,16 +423,16 @@
       if (data && (data.success === false || data.success === 'false')) {
         throw new Error(data.message || 'rejected');
       }
-      modalTitle.textContent = '문의가 접수되었습니다';
-      modalDesc.textContent = '확인하는 대로 답변드리겠습니다. 보낸 내용을 아래에 다시 정리해 두었습니다.';
-      modalNote.textContent = '영업일 기준으로 순차 회신드립니다.';
+      modalTitle.textContent = T.modalOkTitle;
+      modalDesc.textContent = T.modalOkDesc;
+      modalNote.textContent = T.modalOkNote;
       form.reset();
       serviceSelect.classList.add('is-placeholder');
       openModal();
     }).catch(function () {
-      modalTitle.textContent = '전송이 완료되지 않았습니다';
-      modalDesc.textContent = '아래 버튼으로 메일 앱에서 바로 보내주시면 접수됩니다.';
-      modalNote.textContent = '메일 앱이 열리지 않으면 요약을 복사해 ' + CONFIG.contactEmail + ' 으로 보내주세요.';
+      modalTitle.textContent = T.modalFailTitle;
+      modalDesc.textContent = T.modalFailDesc;
+      modalNote.textContent = T.modalFailNote(CONFIG.contactEmail);
       mailtoFallback.hidden = false;
       openModal();
     }).then(done);

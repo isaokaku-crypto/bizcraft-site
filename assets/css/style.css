@@ -92,6 +92,54 @@ p, li { word-break: keep-all; }
 .skip:focus { clip-path: none; }
 
 /* =========================================================
+   japanese page (jp/) — Noto Sans JP first, CJK line rules
+   ========================================================= */
+html[lang="ja"] body {
+  font-family: 'Noto Sans JP', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'YuGothic', 'Meiryo', var(--sans);
+  letter-spacing: .005em;
+  line-height: 1.82;
+}
+html[lang="ja"] h1, html[lang="ja"] h2, html[lang="ja"] h3,
+html[lang="ja"] p, html[lang="ja"] li, html[lang="ja"] .qa-btn {
+  word-break: normal;
+  overflow-wrap: break-word;
+  line-break: strict;
+}
+html[lang="ja"] h1, html[lang="ja"] h2, html[lang="ja"] h3,
+html[lang="ja"] .sec-head h2, html[lang="ja"] .hero h1,
+html[lang="ja"] .qa-btn, html[lang="ja"] .btn {
+  letter-spacing: .01em;
+}
+html[lang="ja"] .stats-grid span,
+html[lang="ja"] .sec-desc,
+html[lang="ja"] .strength p { letter-spacing: .01em; }
+html[lang="ja"] .field label { text-transform: none; letter-spacing: .06em; font-size: 12px; }
+html[lang="ja"] .svc h3 { max-width: 26ch; }
+html[lang="ja"] .svc::after { content: '診断を申し込む →'; }
+html[lang="ja"] .hv-lines span { letter-spacing: .04em; }
+
+/* language switch (KR ⇄ JP) */
+.lang-switch {
+  display: inline-flex; align-items: stretch;
+  border: 1px solid var(--ink-line);
+  flex: none;
+}
+.lang-switch a {
+  display: inline-flex; align-items: center;
+  padding: 5px 9px 6px;
+  font-size: 10.5px; font-weight: 700; letter-spacing: .12em;
+  color: #6a7883;
+  transition: background .2s, color .2s;
+}
+.lang-switch a + a { border-left: 1px solid var(--ink-line); }
+.lang-switch a:hover { background: rgba(13, 26, 39, .05); color: var(--ink); }
+.lang-switch a[aria-current="page"] { background: var(--ink); color: var(--ivory); }
+.lang-switch a[aria-current="page"]:hover { background: var(--ink); color: var(--ivory); }
+.footer-lang { display: flex; gap: 10px; margin-top: 10px; font-size: 11.5px; }
+.footer-lang a { color: #9fb0bb; border-bottom: 1px solid rgba(246, 243, 235, .25); padding-bottom: 1px; }
+.footer-lang a:hover { color: var(--ivory); }
+
+/* =========================================================
    type helpers
    ========================================================= */
 .eyebrow {
@@ -554,6 +602,12 @@ p, li { word-break: keep-all; }
   font-size: 19px; font-weight: 650; color: var(--ink);
   letter-spacing: -0.03em;
   margin-right: 2px;
+}
+.svc-note {
+  margin-top: 26px;
+  font-size: 12px; line-height: 1.7;
+  color: #7b8a7f;
+  letter-spacing: .01em;
 }
 .svc-price--ask {
   font-size: 13px; color: var(--emerald); font-weight: 600;
@@ -1066,6 +1120,8 @@ p, li { word-break: keep-all; }
 @media (max-width: 620px) {
   body { font-size: 16px; }
   .brand-kr { display: none; }
+  .header-inner { gap: 16px; }
+  .lang-switch a { padding: 4px 7px 5px; font-size: 10px; }
   .hero h1 { font-size: clamp(30px, 8.6vw, 38px); line-height: 1.24; }
   .hero .lead { font-size: 15px; }
   .perks { gap: 8px 16px; font-size: 12.5px; padding: 12px 0; }
