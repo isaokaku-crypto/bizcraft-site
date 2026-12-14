@@ -412,10 +412,16 @@
     payload._captcha = 'false';
     if (EMAIL.test(contact)) payload._replyto = contact;
 
+    // FormSubmit(AJAX)는 단순 요청(form-urlencoded)도 받습니다.
+    // JSON 대신 폼 인코딩으로 보내면 CORS 사전요청(preflight)이 생기지 않아
+    // 사전요청이 막히는 환경에서도 접수가 됩니다.
+    var body = new URLSearchParams();
+    Object.keys(payload).forEach(function (k) { body.append(k, payload[k]); });
+
     fetch(CONFIG.formEndpoint, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify(payload)
+      headers: { 'Accept': 'application/json' },
+      body: body
     }).then(function (res) {
       if (!res.ok) throw new Error('bad status ' + res.status);
       return res.json().catch(function () { return {}; });
