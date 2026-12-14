@@ -143,7 +143,7 @@
       var match = key === 'all' || card.getAttribute('data-cat') === key;
       card.classList.toggle('is-hidden', !match);
       if (match) {
-        shown++;
+        if (!card.classList.contains('svc-cta')) shown++;
         card.classList.add('is-in');
       }
     });
