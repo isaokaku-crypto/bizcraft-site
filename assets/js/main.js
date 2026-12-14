@@ -29,7 +29,7 @@
     ko: {
       navOpen: '메뉴 열기',
       navClose: '메뉴 닫기',
-      tabLabels: { all: '전체', b2b: 'B2B·제안', global: '글로벌·번역·커리어', web: '웹·마케팅·자동화', data: '데이터·리서치' },
+      tabLabels: { all: '전체', b2b: 'B2B·제안', global: '글로벌·번역·커리어', web: '웹·마케팅·자동화', data: '데이터·리서치', writing: '문서·글쓰기' },
       tabNote: function (label, n) { return label + ' ' + n + '개 항목'; },
       errName: '이름을 입력해 주세요.',
       errContactEmpty: '연락받으실 이메일 또는 전화번호를 입력해 주세요.',
@@ -58,7 +58,7 @@
     ja: {
       navOpen: 'メニューを開く',
       navClose: 'メニューを閉じる',
-      tabLabels: { all: 'すべて', b2b: 'B2B・提案', global: 'グローバル・翻訳・キャリア', web: 'Web・マーケティング・自動化', data: 'データ・リサーチ' },
+      tabLabels: { all: 'すべて', b2b: 'B2B・提案', global: 'グローバル・翻訳・キャリア', web: 'Web・マーケティング・自動化', data: 'データ・リサーチ', writing: '文書・ライティング' },
       tabNote: function (label, n) { return label + ' ' + n + '件'; },
       errName: 'お名前をご入力ください。',
       errContactEmpty: 'ご連絡先（メールアドレスまたは電話番号）をご入力ください。',
