@@ -51,13 +51,14 @@ var CONFIG = {
 
 ## 배포
 
+- **운영 URL: https://isaokaku-crypto.github.io/bizcraft-site/** (GitHub Pages, 공개 저장소 `isaokaku-crypto/bizcraft-site`, `main` / root)
+- 수정 반영: `work/bizcraft-site/`에서 `git add -A && git commit && git push origin main` → 1~2분 뒤 자동 반영
 - **Netlify / Vercel / Cloudflare Pages** : 폴더를 그대로 드래그하거나 업로드하면 끝입니다.
-- **GitHub Pages** : 저장소에 올리고 Pages를 켜면 `index.html`이 바로 서비스됩니다.
-- 도메인 연결 후 `index.html`의 `og:image` 경로를 절대 URL(`https://도메인/assets/img/deck-slide.jpg`)로 바꿔 주세요.
+- 도메인을 연결하면 `index.html`의 `og:image`·`og:url`을 새 도메인으로 바꿔 주세요(현재 GitHub Pages 절대 URL로 설정됨).
 
 ## 동작 확인 완료
 
-- 1440×900 · 768 · 390×844 렌더링 검수
-- 카테고리 필터(전체/B2B·제안/글로벌/웹/데이터·리서치, 19개 항목), 서비스 카드 → 문의 폼 자동 선택
-- 폼 검증(이름·연락처·서비스·동의), 요약 모달·클립보드 복사, ESC/배경 클릭 닫기
+- 운영 URL(2026-12-14): 데스크톱 1896·1440, 모바일 390×844 렌더링 확인
+- 카테고리 필터(전체 19 / B2B·제안 4 / 글로벌·번역·커리어 5 / 웹·마케팅·자동화 7 / 데이터·리서치 3), 서비스 카드 → 문의 폼 자동 선택
+- 폼 검증(이름·연락처·서비스·동의) 4종 오류 문구, FormSubmit 실제 접수(활성화 완료), 실패 시 mailto 폴백
 - FAQ 아코디언, 모바일 메뉴, 스크롤 등장 애니메이션(모션 최소화 설정 대응)
