@@ -1,0 +1,63 @@
+# 비즈크래프트 (BizCraft) 공식 사이트
+
+정적 사이트입니다. `index.html` 하나와 `assets/`만 있으면 어디서든 바로 열립니다.
+(서버 없이 `index.html`을 브라우저로 열어도 동작합니다.)
+
+```
+bizcraft-site/
+├─ index.html                # 전체 페이지 (Hero · 강점 · 서비스/정찰가 · 샘플 · 절차 · FAQ · 문의)
+├─ assets/
+│  ├─ css/style.css          # 디자인 토큰 + 레이아웃 + 반응형
+│  ├─ js/main.js             # 필터 · 아코디언 · 폼 검증/모달 · 스크롤 등장
+│  ├─ fonts/                 # Pretendard(가변), Instrument Serif (로컬 보관, 외부 CDN 불필요)
+│  └─ img/                   # 포트폴리오 이미지
+├─ preview-desktop.png       # 1440×900 상단
+├─ preview-services.png      # 1440×900 서비스·정찰가 구간
+├─ preview-mobile.png        # 390×844 상단
+└─ preview-*.png             # 전체 페이지 캡처(참고용)
+```
+
+## 오픈 전에 바꿀 것 (3가지)
+
+1. **문의 접수 채널** — `assets/js/main.js` 맨 위 `CONFIG` (2026-12-14 연결 완료)
+
+```js
+var CONFIG = {
+  formEndpoint: 'https://formsubmit.co/ajax/isao.kaku@gmail.com',
+  kakaoOpenChatUrl: '',
+  contactEmail: 'isao.kaku@gmail.com'
+};
+```
+
+- FormSubmit(무료, 가입 없음) AJAX 엔드포인트로 전송합니다. 성공 시 "문의가 접수되었습니다" 모달이 뜨고,
+  실패(네트워크·서비스 차단) 시 모달에 **메일로 보내기**(mailto) 버튼이 나타나 요약본이 그대로 메일로 전송됩니다.
+- 전송 필드(한글 라벨 그대로 메일 표에 표시): `이름, 회사·소속, 연락처, 희망 서비스, 예산대, 요청사항, 접수 페이지`
+  + `_subject`(제목), `_template: table`, `_captcha: false`, 연락처가 이메일이면 `_replyto`(바로 답장 가능).
+- **FormSubmit 최초 1회 활성화 필요**: 첫 전송 때 `isao.kaku@gmail.com`으로 활성화 메일이 오고, 링크를 눌러야 이후 문의가 실제로 도착합니다.
+- 푸터에 대표 메일 한 줄(`isao.kaku@gmail.com`)을 넣었습니다. 개인 이름·전화번호는 넣지 않았습니다.
+
+2. **가격** — `index.html`의 `svc-price` 부분. 19개 항목 중 15개는 정찰가, 4개 항목은 `1차 진단 후 견적`으로 표기되어 있습니다.
+   (2026-12-14 추가: `데이터·리서치` 탭 3종 — 공개 웹 데이터 수집·엑셀 정제(17), 출처 검증형 시장조사·경쟁사 비교 리포트(18), 구글폼·스프레드시트 신청서·설문 자동화(19))
+
+3. **이미지 교체** — `assets/img/`
+   - `proposal-cover.jpg` : Hero 제안서 표지
+   - `deck-slide.jpg` : 입점제안서 PPT 샘플
+   - `catalog.jpg` : 한·영·일 카탈로그 샘플
+   - `landing.jpg` : 원페이지 랜딩 샘플
+   - `notion-dashboard.jpg` : 노션 대시보드 샘플
+
+   > 현재 4장은 모두 **가상 브랜드로 만든 포트폴리오 샘플**이며, 페이지에도 그렇게 명시되어 있습니다.
+   > 실제 의뢰처 자료로 바꿀 때는 서면 동의 여부를 먼저 확인하세요.
+
+## 배포
+
+- **Netlify / Vercel / Cloudflare Pages** : 폴더를 그대로 드래그하거나 업로드하면 끝입니다.
+- **GitHub Pages** : 저장소에 올리고 Pages를 켜면 `index.html`이 바로 서비스됩니다.
+- 도메인 연결 후 `index.html`의 `og:image` 경로를 절대 URL(`https://도메인/assets/img/deck-slide.jpg`)로 바꿔 주세요.
+
+## 동작 확인 완료
+
+- 1440×900 · 768 · 390×844 렌더링 검수
+- 카테고리 필터(전체/B2B·제안/글로벌/웹/데이터·리서치, 19개 항목), 서비스 카드 → 문의 폼 자동 선택
+- 폼 검증(이름·연락처·서비스·동의), 요약 모달·클립보드 복사, ESC/배경 클릭 닫기
+- FAQ 아코디언, 모바일 메뉴, 스크롤 등장 애니메이션(모션 최소화 설정 대응)

@@ -1,0 +1,388 @@
+/* =========================================================
+   BizCraft — interactions
+   ========================================================= */
+(function () {
+  'use strict';
+
+  /* ---------------------------------------------------------
+     설정: 실제 오픈 시 아래 세 값만 채우면 폼이 바로 동작합니다.
+     - formEndpoint : 폼 전송 엔드포인트(예: Formspree, 자체 API). 비우면 요약 복사 방식.
+     - kakaoOpenChatUrl : 카카오톡 오픈채팅 링크
+     - contactEmail : 대표 이메일
+     --------------------------------------------------------- */
+  var CONFIG = {
+    formEndpoint: 'https://formsubmit.co/ajax/isao.kaku@gmail.com',
+    kakaoOpenChatUrl: '',
+    contactEmail: 'isao.kaku@gmail.com'
+  };
+
+  var d = document;
+  var $ = function (sel, root) { return (root || d).querySelector(sel); };
+  var $$ = function (sel, root) { return Array.prototype.slice.call((root || d).querySelectorAll(sel)); };
+
+  /* ---------------------------------------------------------
+     헤더 스크롤 상태
+     --------------------------------------------------------- */
+  var header = $('#siteHeader');
+  var onScroll = function () {
+    if (window.scrollY > 12) header.classList.add('is-scrolled');
+    else header.classList.remove('is-scrolled');
+  };
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  /* ---------------------------------------------------------
+     모바일 메뉴
+     --------------------------------------------------------- */
+  var navToggle = $('#navToggle');
+  var nav = $('#primaryNav');
+  var closeNav = function () {
+    header.classList.remove('nav-open');
+    navToggle.setAttribute('aria-expanded', 'false');
+    navToggle.setAttribute('aria-label', '메뉴 열기');
+  };
+  navToggle.addEventListener('click', function () {
+    var open = header.classList.toggle('nav-open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
+  });
+  $$('a', nav).forEach(function (a) { a.addEventListener('click', closeNav); });
+  window.addEventListener('resize', function () {
+    if (window.innerWidth > 900) closeNav();
+  });
+  d.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') closeNav();
+  });
+
+  /* ---------------------------------------------------------
+     서비스 카테고리 필터
+     --------------------------------------------------------- */
+  var tabs = $$('.tab');
+  var allCards = $$('.svc');
+  var cards = allCards.filter(function (c) { return !c.classList.contains('svc-cta'); });
+  var note = $('#tabsNote');
+  var LABEL = { all: '전체', b2b: 'B2B·제안', global: '글로벌·번역·커리어', web: '웹·마케팅·자동화', data: '데이터·리서치' };
+
+  // 탭별 개수는 마크업에서 계산해 항상 실제와 맞춥니다.
+  $$('[data-count]').forEach(function (el) {
+    var key = el.getAttribute('data-count');
+    var n = key === 'all' ? cards.length : cards.filter(function (c) { return c.getAttribute('data-cat') === key; }).length;
+    el.textContent = n;
+  });
+
+  function filter(key) {
+    var shown = 0;
+    allCards.forEach(function (card) {
+      var match = key === 'all' || card.getAttribute('data-cat') === key;
+      card.classList.toggle('is-hidden', !match);
+      if (match) {
+        shown++;
+        card.classList.add('is-in');
+      }
+    });
+    tabs.forEach(function (t) {
+      var active = t.getAttribute('data-filter') === key;
+      t.classList.toggle('is-active', active);
+      t.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+    if (note) note.textContent = LABEL[key] + ' ' + shown + '개 항목';
+  }
+
+  tabs.forEach(function (tab, i) {
+    tab.addEventListener('click', function () { filter(tab.getAttribute('data-filter')); });
+    tab.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      e.preventDefault();
+      var next = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+      next.focus();
+      next.click();
+    });
+  });
+
+  /* ---------------------------------------------------------
+     서비스 카드 → 문의 폼 연결
+     --------------------------------------------------------- */
+  var serviceSelect = $('#fService');
+  function matchOption(name) {
+    var opts = Array.prototype.slice.call(serviceSelect.options);
+    var exact = opts.filter(function (o) { return o.text.trim() === name; })[0];
+    if (exact) return exact;
+    return opts.filter(function (o) {
+      var t = o.text.trim();
+      return t && (name.indexOf(t) === 0 || t.indexOf(name) === 0 || name.indexOf(t) > -1);
+    })[0] || null;
+  }
+
+  cards.forEach(function (card) {
+    var go = function () {
+      var name = card.getAttribute('data-service') || '';
+      var opt = matchOption(name);
+      if (opt) {
+        serviceSelect.value = opt.value || opt.text;
+        serviceSelect.classList.remove('is-placeholder');
+        serviceSelect.closest('.field').classList.remove('invalid');
+      }
+      var target = $('#contact');
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      window.setTimeout(function () {
+        $('#fName').focus({ preventScroll: true });
+      }, 420);
+    };
+    card.addEventListener('click', go);
+    card.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); }
+    });
+  });
+
+  /* ---------------------------------------------------------
+     FAQ 아코디언
+     --------------------------------------------------------- */
+  $$('.qa').forEach(function (qa) {
+    var btn = $('.qa-btn', qa);
+    var open = btn.getAttribute('aria-expanded') === 'true';
+    qa.classList.toggle('is-open', open);
+    btn.addEventListener('click', function () {
+      var isOpen = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', isOpen ? 'false' : 'true');
+      qa.classList.toggle('is-open', !isOpen);
+    });
+  });
+
+  /* ---------------------------------------------------------
+     스크롤 등장
+     --------------------------------------------------------- */
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          en.target.classList.add('is-in');
+          io.unobserve(en.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    $$('.reveal').forEach(function (el, i) {
+      el.style.transitionDelay = (Math.min(i, 6) * 40) + 'ms';
+      io.observe(el);
+    });
+  } else {
+    $$('.reveal').forEach(function (el) { el.classList.add('is-in'); });
+  }
+
+  /* ---------------------------------------------------------
+     문의 폼
+     --------------------------------------------------------- */
+  var form = $('#quoteForm');
+  var modal = $('#modal');
+  var modalTitle = $('#modalTitle');
+  var modalDesc = $('#modalDesc');
+  var modalNote = $('#modalNote');
+  var summaryBox = $('#summaryBox');
+  var copyBtn = $('#copyBtn');
+  var mailtoFallback = $('#mailtoFallback');
+  var lastFocus = null;
+  var lastSummary = '';
+
+  function setError(field, msg) {
+    var wrap = field.closest('.field');
+    var box = $('.err', wrap);
+    if (msg) {
+      wrap.classList.add('invalid');
+      field.setAttribute('aria-invalid', 'true');
+      if (box) box.textContent = msg;
+    } else {
+      wrap.classList.remove('invalid');
+      field.removeAttribute('aria-invalid');
+      if (box) box.textContent = '';
+    }
+  }
+
+  var EMAIL = /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i;
+  var PHONE = /^(\+?\d{1,3}[\s-]?)?0?\d{1,2}[-\s]?\d{3,4}[-\s]?\d{4}$/;
+
+  function validate() {
+    var ok = true;
+    var name = $('#fName');
+    var contact = $('#fContact');
+    var agree = $('#fAgree');
+
+    if (!name.value.trim()) { setError(name, '이름을 입력해 주세요.'); ok = false; }
+    else setError(name, '');
+
+    var c = contact.value.trim();
+    if (!c) { setError(contact, '연락받으실 이메일 또는 전화번호를 입력해 주세요.'); ok = false; }
+    else if (!EMAIL.test(c) && !PHONE.test(c.replace(/[()]/g, ''))) {
+      setError(contact, '이메일 또는 전화번호 형식을 확인해 주세요.'); ok = false;
+    } else setError(contact, '');
+
+    if (!serviceSelect.value) { setError(serviceSelect, '희망 서비스를 선택해 주세요.'); ok = false; }
+    else setError(serviceSelect, '');
+
+    if (!agree.checked) {
+      $('#eAgree').textContent = '동의가 필요합니다.';
+      agree.closest('.field').classList.add('invalid');
+      ok = false;
+    } else {
+      $('#eAgree').textContent = '';
+      agree.closest('.field').classList.remove('invalid');
+    }
+    return ok;
+  }
+
+  function buildSummary() {
+    var val = function (id) { return ($(id).value || '').trim() || '—'; };
+    var lines = [
+      '[비즈크래프트 무료 1차 진단 문의]',
+      '이름: ' + val('#fName'),
+      '회사·소속: ' + val('#fOrg'),
+      '연락처: ' + val('#fContact'),
+      '희망 서비스: ' + (serviceSelect.value || '—'),
+      '예산대: ' + (($('#fBudget').value || '').trim() || '미정'),
+      '요청사항: ' + val('#fMemo'),
+      '접수일: ' + new Date().toLocaleDateString('ko-KR', { year: 'numeric', month: 'long', day: 'numeric' })
+    ];
+    return lines.join('\n');
+  }
+
+  function openModal() {
+    lastFocus = d.activeElement;
+    modal.hidden = false;
+    d.body.style.overflow = 'hidden';
+    window.setTimeout(function () { copyBtn.focus(); }, 30);
+  }
+
+  function closeModal() {
+    modal.hidden = true;
+    d.body.style.overflow = '';
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+
+  $$('[data-close]', modal).forEach(function (el) { el.addEventListener('click', closeModal); });
+
+  d.addEventListener('keydown', function (e) {
+    if (modal.hidden) return;
+    if (e.key === 'Escape') { closeModal(); return; }
+    if (e.key !== 'Tab') return;
+    var focusables = $$('button, [href], input, select, textarea', modal).filter(function (el) {
+      return !el.disabled && el.offsetParent !== null;
+    });
+    if (!focusables.length) return;
+    var first = focusables[0], last = focusables[focusables.length - 1];
+    if (e.shiftKey && d.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && d.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
+
+  copyBtn.addEventListener('click', function () {
+    var done = function () {
+      copyBtn.textContent = '복사되었습니다';
+      window.setTimeout(function () { copyBtn.textContent = '요약 복사'; }, 1800);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(lastSummary).then(done, fallbackCopy);
+    } else fallbackCopy();
+
+    function fallbackCopy() {
+      var ta = d.createElement('textarea');
+      ta.value = lastSummary;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      d.body.appendChild(ta);
+      ta.select();
+      try { d.execCommand('copy'); done(); } catch (err) { /* noop */ }
+      d.body.removeChild(ta);
+    }
+  });
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!validate()) {
+      var firstInvalid = $('.field.invalid input, .field.invalid select, .field.invalid textarea');
+      if (firstInvalid) firstInvalid.focus();
+      return;
+    }
+
+    lastSummary = buildSummary();
+    summaryBox.textContent = lastSummary;
+    mailtoFallback.hidden = true;
+
+    var btn = $('button[type="submit"]', form);
+    btn.disabled = true;
+    btn.textContent = '보내는 중…';
+
+    function done() {
+      btn.disabled = false;
+      btn.innerHTML = '진단 문의 보내기<span class="arr" aria-hidden="true">→</span>';
+    }
+
+    // 이메일 폴백(mailto) 링크를 미리 만들어 둡니다.
+    var contact = $('#fContact').value.trim();
+    var mailSubject = '[비즈크래프트] 무료 1차 진단 문의 — ' + $('#fName').value.trim();
+    mailtoFallback.href = 'mailto:' + CONFIG.contactEmail +
+      '?subject=' + encodeURIComponent(mailSubject) +
+      '&body=' + encodeURIComponent(lastSummary);
+
+    if (!CONFIG.formEndpoint) {
+      modalTitle.textContent = '문의 내용이 정리되었습니다';
+      modalDesc.textContent = '아래 요약을 복사해 전달해 주시면 접수됩니다. 전송 채널이 연결되면 이 화면에서 바로 발송됩니다.';
+      modalNote.textContent = '복사한 내용을 문자·카카오톡으로 보내주셔도 접수됩니다.';
+      done();
+      openModal();
+      return;
+    }
+
+    var payload = {
+      '이름': $('#fName').value.trim(),
+      '회사·소속': $('#fOrg').value.trim() || '—',
+      '연락처': contact,
+      '희망 서비스': serviceSelect.value,
+      '예산대': $('#fBudget').value || '미정',
+      '요청사항': $('#fMemo').value.trim() || '—',
+      '접수 페이지': location.href,
+      _subject: mailSubject,
+      _template: 'table',
+      _captcha: 'false'
+    };
+    if (EMAIL.test(contact)) payload._replyto = contact;
+
+    fetch(CONFIG.formEndpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(payload)
+    }).then(function (res) {
+      if (!res.ok) throw new Error('bad status ' + res.status);
+      return res.json().catch(function () { return {}; });
+    }).then(function (data) {
+      if (data && (data.success === false || data.success === 'false')) {
+        throw new Error(data.message || 'rejected');
+      }
+      modalTitle.textContent = '문의가 접수되었습니다';
+      modalDesc.textContent = '확인하는 대로 답변드리겠습니다. 보낸 내용을 아래에 다시 정리해 두었습니다.';
+      modalNote.textContent = '영업일 기준으로 순차 회신드립니다.';
+      form.reset();
+      serviceSelect.classList.add('is-placeholder');
+      openModal();
+    }).catch(function () {
+      modalTitle.textContent = '전송이 완료되지 않았습니다';
+      modalDesc.textContent = '아래 버튼으로 메일 앱에서 바로 보내주시면 접수됩니다.';
+      modalNote.textContent = '메일 앱이 열리지 않으면 요약을 복사해 ' + CONFIG.contactEmail + ' 으로 보내주세요.';
+      mailtoFallback.hidden = false;
+      openModal();
+    }).then(done);
+  });
+
+  // 입력 즉시 오류 문구 정리
+  $$('input, select, textarea', form).forEach(function (el) {
+    el.addEventListener('input', function () {
+      if (el.closest('.field').classList.contains('invalid')) {
+        if (el.type === 'checkbox') {
+          if (el.checked) { $('#eAgree').textContent = ''; el.closest('.field').classList.remove('invalid'); }
+        } else if (el.value.trim()) {
+          setError(el, '');
+        }
+      }
+    });
+    el.addEventListener('change', function () {
+      if (el.tagName === 'SELECT' && el.value) setError(el, '');
+    });
+  });
+})();
