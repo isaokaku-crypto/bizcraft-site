@@ -510,6 +510,63 @@ html[lang="ja"] .sec-desc { line-height: 1.9; }
 .muted { color: #7f93a1; }
 
 /* =========================================================
+   season hero banner (new-year card)
+   ========================================================= */
+.season-banner {
+  position: relative; z-index: 1;
+  display: block;
+  margin-bottom: clamp(24px, 3.4vw, 44px);
+  background: linear-gradient(115deg, #0d1a27 0%, #142a3e 58%, #1a3542 100%);
+  border-top: 1px solid rgba(201, 174, 122, .32);
+  border-bottom: 1px solid rgba(201, 174, 122, .32);
+  box-shadow: 0 18px 34px -26px rgba(13, 26, 39, .55);
+  transition: filter .25s ease;
+}
+.season-banner:hover { filter: brightness(1.09); }
+.season-banner:hover .sb-cta-arr { transform: translateX(4px); }
+.sb-inner {
+  display: flex; align-items: center; gap: clamp(16px, 2.4vw, 26px);
+  padding-top: 13px; padding-bottom: 13px;
+}
+.sb-thumbs {
+  display: flex; flex: 0 0 auto; align-items: center;
+}
+.sb-thumbs img {
+  display: block; width: 44px; height: auto;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px rgba(201, 174, 122, .55), 0 8px 16px -8px rgba(0, 0, 0, .6);
+}
+.sb-thumbs img + img { margin-left: -28px; }
+.sb-copy {
+  display: flex; flex-direction: column; gap: 4px;
+  min-width: 0; flex: 1 1 auto;
+}
+.sb-flag .season-badge { border-color: rgba(201, 174, 122, .7); }
+.sb-title {
+  font-size: 14.5px; line-height: 1.5; font-weight: 500;
+  letter-spacing: -0.02em; color: var(--slate-inv);
+}
+.sb-title b {
+  font-weight: 700; letter-spacing: -0.025em; color: var(--ivory);
+}
+.sb-cta {
+  display: flex; align-items: center; gap: 10px;
+  flex: 0 0 auto; margin-left: auto;
+}
+.sb-cta-label {
+  font-size: 12.5px; font-weight: 650; letter-spacing: -0.01em;
+  color: var(--gold-b); white-space: nowrap;
+}
+.sb-cta-arr {
+  display: grid; place-items: center;
+  width: 32px; height: 32px; border-radius: 999px;
+  border: 1px solid rgba(201, 174, 122, .55);
+  color: var(--gold-b); font-size: 14px;
+  transition: transform .25s ease, background .25s ease;
+}
+.season-banner:hover .sb-cta-arr { background: rgba(201, 174, 122, .14); }
+
+/* =========================================================
    career package (featured)
    ========================================================= */
 .hero-package {
@@ -1203,6 +1260,13 @@ html[lang="ja"] .sec-desc { line-height: 1.9; }
   .nav-open .nav a::after { display: none; }
 
   .hero { padding-top: 108px; }
+  .season-banner { margin-bottom: 24px; }
+  .sb-inner { gap: 14px; padding-top: 11px; padding-bottom: 11px; }
+  .sb-thumbs img { width: 36px; }
+  .sb-thumbs img + img { margin-left: -24px; }
+  .sb-title { font-size: 13px; line-height: 1.5; }
+  .sb-cta-label { display: none; }
+  .sb-cta-arr { width: 30px; height: 30px; }
   html[lang="ja"] .hero h1 { font-size: clamp(27px, 5.4vw, 40px); }
   .hero-grid { grid-template-columns: 1fr; gap: 46px; }
   .hero h1 { font-size: clamp(34px, 6vw, 52px); }
