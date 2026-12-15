@@ -1269,3 +1269,108 @@ html[lang="ja"] .sec-desc { line-height: 1.9; }
   .tabs { gap: 4px 18px; }
   .tab { font-size: 13px; }
 }
+
+/* =========================================================
+   season — 연말연시 한정 · 2027 정미년 디지털 연하장
+   ========================================================= */
+.svc-season {
+  grid-column: span 3;
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: clamp(20px, 3vw, 40px);
+  align-items: center;
+  min-height: 0;
+  padding: 32px clamp(22px, 3vw, 38px) 30px;
+  background: linear-gradient(118deg, #0d1a27 0%, #12283a 56%, #17313f 100%);
+  color: var(--ivory);
+  cursor: default;
+}
+.svc-season::before { background: linear-gradient(90deg, var(--gold-b), var(--emerald-b)); }
+.svc-season::after { display: none; }
+.svc-season:hover { background: linear-gradient(118deg, #0d1a27 0%, #12283a 56%, #17313f 100%); }
+.svc-season .season-copy { display: flex; flex-direction: column; min-width: 0; }
+.svc-season .svc-cat {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  color: var(--gold-b);
+}
+.season-badge {
+  display: inline-block;
+  padding: 3px 9px 4px;
+  border: 1px solid rgba(201, 174, 122, .55);
+  border-radius: 999px;
+  font-size: 10px; font-weight: 600; letter-spacing: .13em;
+  color: var(--gold-b);
+  white-space: nowrap;
+}
+.svc-season h3 {
+  margin-top: 14px;
+  color: var(--ivory);
+  max-width: 26ch;
+  font-size: clamp(18px, 1.75vw, 22px);
+  line-height: 1.5; font-weight: 640; letter-spacing: -0.03em;
+}
+.svc-season .svc-desc { margin-top: 11px; color: #a9b7c2; max-width: 44ch; }
+.season-price {
+  margin: 17px 0 0; padding: 0; list-style: none;
+  max-width: 40ch;
+  border-top: 1px solid var(--line-inv);
+}
+.season-price li {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 14px;
+  padding: 9px 0;
+  border-bottom: 1px solid rgba(246, 243, 235, .1);
+  font-size: 12.5px; line-height: 1.62; color: #c9d4dc;
+  word-break: keep-all;
+}
+.season-price li b {
+  flex: none;
+  font-family: var(--sans);
+  font-size: 15px; font-weight: 650; letter-spacing: -0.02em;
+  color: var(--ivory);
+  white-space: nowrap;
+}
+.season-price li b small { font-size: 10.5px; font-weight: 500; color: var(--slate-inv); margin-left: 1px; }
+.season-side { display: flex; flex-direction: column; gap: 15px; min-width: 0; }
+.season-thumbs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.season-thumbs img {
+  display: block; width: 100%; height: auto;
+  aspect-ratio: 176 / 313; object-fit: cover;
+  border-radius: 2px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, .35), 0 0 0 1px rgba(246, 243, 235, .14);
+}
+.season-act { display: flex; flex-direction: column; gap: 9px; }
+.season-act .btn { min-height: 46px; padding: 11px 14px; font-size: 13.5px; }
+.season-act .btn small { font-size: 9.5px; }
+.season-more {
+  align-self: flex-start;
+  margin-top: 2px;
+  padding-bottom: 2px;
+  font-size: 12.5px; color: #a9b7c2;
+  border-bottom: 1px solid rgba(246, 243, 235, .28);
+  transition: color .2s, border-color .2s;
+}
+.season-more:hover { color: var(--emerald-b); border-color: var(--emerald-b); }
+@media (max-width: 1080px) {
+  .svc-season { grid-column: span 2; }
+}
+@media (max-width: 620px) {
+  .svc-season {
+    grid-column: span 1;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 28px 22px 26px;
+  }
+  .svc-season h3 { font-size: 17.5px; max-width: none; }
+  .season-price { max-width: none; }
+  .season-thumbs { gap: 5px; }
+}
+.season-btn-line {
+  background: transparent;
+  border-color: rgba(246, 243, 235, .34);
+  color: var(--ivory);
+}
+.season-btn-line:hover {
+  background: rgba(246, 243, 235, .09);
+  border-color: rgba(246, 243, 235, .62);
+  color: var(--ivory);
+}

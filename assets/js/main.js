@@ -126,14 +126,16 @@
      --------------------------------------------------------- */
   var tabs = $$('.tab');
   var allCards = $$('.svc');
-  var cards = allCards.filter(function (c) { return !c.classList.contains('svc-cta'); });
+  var countCards = allCards.filter(function (c) { return !c.classList.contains('svc-cta'); });
+  // 시즌 한정 카드는 버튼을 직접 누르게 해 두어 카드 전체 클릭(폼 자동 선택)에서 제외합니다.
+  var cards = countCards.filter(function (c) { return !c.classList.contains('svc-season'); });
   var note = $('#tabsNote');
   var LABEL = T.tabLabels;
 
   // 탭별 개수는 마크업에서 계산해 항상 실제와 맞춥니다.
   $$('[data-count]').forEach(function (el) {
     var key = el.getAttribute('data-count');
-    var n = key === 'all' ? cards.length : cards.filter(function (c) { return c.getAttribute('data-cat') === key; }).length;
+    var n = key === 'all' ? countCards.length : countCards.filter(function (c) { return c.getAttribute('data-cat') === key; }).length;
     el.textContent = n;
   });
 
@@ -198,6 +200,18 @@
     card.addEventListener('click', go);
     card.addEventListener('keydown', function (e) {
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); }
+    });
+  });
+
+  // 시즌 카드의 "견적 문의" 링크: 폼에서 해당 구성을 미리 골라 둡니다.
+  $$('[data-service-select]').forEach(function (link) {
+    link.addEventListener('click', function () {
+      var opt = matchOption(link.getAttribute('data-service-select') || '');
+      if (!opt) return;
+      serviceSelect.value = opt.value || opt.text;
+      serviceSelect.classList.remove('is-placeholder');
+      var field = serviceSelect.closest('.field');
+      if (field) field.classList.remove('invalid');
     });
   });
 
