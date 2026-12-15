@@ -579,6 +579,7 @@ body.cover-nosun .sun{display:none;}
 .cover-fade{height:var(--cvr-fade-h,20%);}
 
 /* 표지 견본을 볼 때만: 인사말 뒤에 은은한 종이빛(어두운 표지는 먹빛) 받침 */
+body.cover-nocrim .cover .bless::before{display:none;}
 body.cover-on .cover .bless{position:relative;z-index:0;}
 body.cover-on .cover .bless::before{
   content:"";
@@ -1271,12 +1272,12 @@ footer{
     "01": {name:"수묵 소나무", sun:true},
     "02": {name:"청록 산수", sun:false},
     "03": {name:"홍일 금매듭", sun:false, fade:"12%"},
-    "04": {name:"밤매화", sun:false, dark:true, edge:"#010106", veil:"8,11,20", fit:"contain", fade:"15%"},
+    "04": {name:"밤매화", sun:false, dark:true, edge:"#010106", veil:"8,11,20", fit:"contain", pos:"50% 50%", fade:"15%"},
     "05": {name:"정미년 염소", sun:false, fade:"12%"},
     "06": {name:"대나무와 홍매", sun:false, fade:"14%"},
-    "07": {name:"금테 두루마리", sun:true, edge:"#fbf4e3", fit:"contain", fade:"10%"},
+    "07": {name:"금테 두루마리", sun:true, edge:"#fbf4e3", fit:"contain", pos:"50% 50%", fade:"10%"},
     "08": {name:"자주 연꽃", sun:false, dark:true, edge:"#170307", veil:"20,4,8", fade:"16%"},
-    "09": {name:"학과 노을", sun:false, warm:true, fade:"16%"},
+    "09": {name:"학과 노을", sun:false, warm:true, fade:"16%", scrim:false, size:"128% auto", pos:"50% 100%"},
     "10": {name:"백자 매화", sun:false, fade:"14%"}
   };
 
@@ -1296,6 +1297,7 @@ footer{
     var cfg = COVERS[id] || null;
     var b = document.body;
     b.classList.toggle("cover-on", !!cfg);
+    b.classList.toggle("cover-nocrim", !!(cfg && cfg.scrim === false));
     b.classList.toggle("cover-dark", !!(cfg && cfg.dark));
     b.classList.toggle("cover-warm", !!(cfg && cfg.warm));
     b.classList.toggle("cover-nosun", !!(cfg && !cfg.sun));
@@ -1304,7 +1306,8 @@ footer{
     if (cfg && cfg.fade) b.style.setProperty("--cvr-fade-h", cfg.fade); else b.style.removeProperty("--cvr-fade-h");
 
     artLayer.style.backgroundImage = 'url("' + (id ? "covers/cover-" + id + ".webp" : "cover-bg.png") + '")';
-    artLayer.style.backgroundSize = (cfg && cfg.fit === "contain") ? "contain" : "cover";
+    artLayer.style.backgroundSize = (cfg && cfg.fit === "contain") ? "contain" : (cfg && cfg.size ? cfg.size : "cover");
+    artLayer.style.backgroundPosition = (cfg && cfg.pos) ? cfg.pos : "50% 18%";
     artLayer.style.backgroundColor = (cfg && cfg.edge) ? cfg.edge : "";
 
     markPicks(id);
