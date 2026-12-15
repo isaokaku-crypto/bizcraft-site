@@ -657,6 +657,8 @@ body.cover-warm .cover .bless{
   text-shadow:0 0 28px rgba(255,250,238,.95), 0 0 12px rgba(255,250,238,.85);
 }
 body.cover-warm .cover .year{color:#2c1d09;}
+/* 금테 두루마리(07): 해를 산능선 위로 내려 놓습니다 */
+body.cover-07 .cover .sun{top:68%;left:50%;}
 body.cover-warm .cover .cover-veil{
   background:linear-gradient(180deg,
     rgba(255,246,222,.62) 0%,
@@ -1286,6 +1288,7 @@ footer{
   var coverReset = document.getElementById("coverReset");
   var pickBtns = document.querySelectorAll(".cover-pick");
   var currentCover = "";
+  var lastCoverClass = "";
 
   function markPicks(id){
     for (var i = 0; i < pickBtns.length; i++){
@@ -1298,6 +1301,9 @@ footer{
     var b = document.body;
     b.classList.toggle("cover-on", !!cfg);
     b.classList.toggle("cover-nocrim", !!(cfg && cfg.scrim === false));
+    if (lastCoverClass) b.classList.remove(lastCoverClass);
+    lastCoverClass = cfg ? "cover-" + id : "";
+    if (lastCoverClass) b.classList.add(lastCoverClass);
     b.classList.toggle("cover-dark", !!(cfg && cfg.dark));
     b.classList.toggle("cover-warm", !!(cfg && cfg.warm));
     b.classList.toggle("cover-nosun", !!(cfg && !cfg.sun));
