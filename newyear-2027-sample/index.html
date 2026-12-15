@@ -74,6 +74,7 @@ button{font:inherit;color:inherit;}
   min-height:600px;
   overflow:hidden;
   background:var(--paper);
+  container-type:size;
 }
 .scene{
   position:absolute;inset:0;
@@ -136,11 +137,11 @@ body.ready .scene .sun-group{
   flex-direction:column;
   align-items:center;
   text-align:center;
-  padding:0 30px;
+  padding:88px 30px 0;
+  padding-top:11cqh;
   pointer-events:none;
 }
 .cover-top{
-  margin-top:clamp(90px, 16svh, 170px);
   display:flex;
   flex-direction:column;
   align-items:center;
@@ -192,7 +193,8 @@ body.ready .scene .sun-group{
 }
 .brush-line svg{display:block;overflow:visible;}
 .bless{
-  margin:clamp(22px,4.4svh,40px) 0 0;
+  margin:26px 0 0;
+  margin-top:4.2cqh;
   font-size:clamp(25px, 7.4vw, 32px);
   font-weight:400;
   line-height:1.78;
@@ -222,7 +224,7 @@ body.ready .d5{animation-delay:2.75s;}
 .scroll-hint{
   position:absolute;
   left:50%;
-  bottom:calc(env(safe-area-inset-bottom, 0px) + 22px);
+  bottom:calc(env(safe-area-inset-bottom, 0px) + 20px);
   transform:translateX(-50%);
   z-index:9;
   display:flex;
@@ -230,7 +232,7 @@ body.ready .d5{animation-delay:2.75s;}
   align-items:center;
   gap:7px;
   text-decoration:none;
-  color:#efe6d6;
+  color:#5c5648;
   opacity:0;
   transition:opacity .5s ease;
 }
@@ -240,7 +242,7 @@ body.ready .scroll-hint{opacity:.92;animation:hintFade 1.6s ease 3.4s both;}
   font-size:9.5px;
   letter-spacing:.44em;
   text-indent:.44em;
-  color:rgba(247,239,226,.86);
+  color:#6b6455;
 }
 .scroll-hint svg{display:block;animation:bob 2.4s ease-in-out infinite;}
 @keyframes bob{0%,100%{transform:translateY(0);opacity:.55;}50%{transform:translateY(6px);opacity:1;}}
@@ -600,110 +602,114 @@ footer{
   <header class="cover" id="cover">
     <svg class="scene" viewBox="0 0 390 844" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
       <defs>
-        <linearGradient id="sky" x1="0" y1="0" x2=".18" y2="1">
-          <stop offset="0" stop-color="#f8f2e6"/>
-          <stop offset="42%" stop-color="#f5ecdc"/>
-          <stop offset="72%" stop-color="#f0e3cc"/>
-          <stop offset="100%" stop-color="#e9d9bd"/>
+        <linearGradient id="sky" x1="0" y1="0" x2=".12" y2="1">
+          <stop offset="0" stop-color="#faf5ea"/>
+          <stop offset="34%" stop-color="#f6eddd"/>
+          <stop offset="66%" stop-color="#f1e4cd"/>
+          <stop offset="100%" stop-color="#ecdcbf"/>
         </linearGradient>
         <radialGradient id="glow" cx="50%" cy="50%" r="50%">
-          <stop offset="0" stop-color="#d8604a" stop-opacity=".42"/>
-          <stop offset="42%" stop-color="#dd8b6a" stop-opacity=".2"/>
-          <stop offset="100%" stop-color="#e3b190" stop-opacity="0"/>
+          <stop offset="0" stop-color="#d4593f" stop-opacity=".34"/>
+          <stop offset="46%" stop-color="#d98a63" stop-opacity=".15"/>
+          <stop offset="100%" stop-color="#e0ad84" stop-opacity="0"/>
         </radialGradient>
-        <radialGradient id="sunFill" cx="40%" cy="34%" r="66%">
-          <stop offset="0" stop-color="#ef9a76"/>
-          <stop offset="38%" stop-color="#dc6a4e"/>
-          <stop offset="72%" stop-color="#c44733"/>
-          <stop offset="100%" stop-color="#a82d26"/>
+        <radialGradient id="sunFill" cx="38%" cy="32%" r="68%">
+          <stop offset="0" stop-color="#f0a482"/>
+          <stop offset="34%" stop-color="#dc7153"/>
+          <stop offset="68%" stop-color="#c14735"/>
+          <stop offset="100%" stop-color="#a52b26"/>
         </radialGradient>
         <linearGradient id="rFar" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#7f9889" stop-opacity=".5"/>
-          <stop offset="100%" stop-color="#7f9889" stop-opacity=".12"/>
+          <stop offset="0" stop-color="#7d9686" stop-opacity=".42"/>
+          <stop offset="100%" stop-color="#7d9686" stop-opacity=".04"/>
+        </linearGradient>
+        <linearGradient id="rFar2" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#6b8474" stop-opacity=".26"/>
+          <stop offset="100%" stop-color="#6b8474" stop-opacity=".02"/>
         </linearGradient>
         <linearGradient id="rMid" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#55705f" stop-opacity=".68"/>
-          <stop offset="100%" stop-color="#55705f" stop-opacity=".2"/>
+          <stop offset="0" stop-color="#4f6a58" stop-opacity=".62"/>
+          <stop offset="60%" stop-color="#4f6a58" stop-opacity=".3"/>
+          <stop offset="100%" stop-color="#4f6a58" stop-opacity=".06"/>
         </linearGradient>
         <linearGradient id="rNear" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#2e2d27" stop-opacity=".92"/>
-          <stop offset="58%" stop-color="#353227" stop-opacity=".86"/>
-          <stop offset="100%" stop-color="#3b3529" stop-opacity=".55"/>
+          <stop offset="0" stop-color="#2b2a22" stop-opacity=".93"/>
+          <stop offset="45%" stop-color="#333024" stop-opacity=".8"/>
+          <stop offset="100%" stop-color="#3a3527" stop-opacity=".28"/>
         </linearGradient>
         <linearGradient id="paperFade" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#f0e5d2" stop-opacity="0"/>
-          <stop offset="55%" stop-color="#f0e5d2" stop-opacity=".55"/>
+          <stop offset="0" stop-color="#f1e5d0" stop-opacity="0"/>
+          <stop offset="42%" stop-color="#f2e8d6" stop-opacity=".55"/>
+          <stop offset="72%" stop-color="#f3ece0" stop-opacity=".94"/>
           <stop offset="100%" stop-color="#f3ece0" stop-opacity="1"/>
         </linearGradient>
         <linearGradient id="mistG" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#fbf6ec" stop-opacity="0"/>
-          <stop offset="45%" stop-color="#fbf6ec" stop-opacity=".72"/>
-          <stop offset="100%" stop-color="#fbf6ec" stop-opacity="0"/>
+          <stop offset="0" stop-color="#fdf8ef" stop-opacity="0"/>
+          <stop offset="42%" stop-color="#fdf8ef" stop-opacity=".78"/>
+          <stop offset="100%" stop-color="#fdf8ef" stop-opacity="0"/>
         </linearGradient>
-        <filter id="washBig" x="-25%" y="-25%" width="150%" height="150%">
-          <feGaussianBlur stdDeviation="7"/>
-        </filter>
-        <filter id="washMid" x="-20%" y="-20%" width="140%" height="140%">
-          <feGaussianBlur stdDeviation="2.6"/>
-        </filter>
-        <filter id="washSoft" x="-20%" y="-20%" width="140%" height="140%">
+        <filter id="bSoft" x="-15%" y="-15%" width="130%" height="130%">
           <feGaussianBlur stdDeviation="1.1"/>
         </filter>
+        <filter id="bMid" x="-15%" y="-15%" width="130%" height="130%">
+          <feGaussianBlur stdDeviation="2.4"/>
+        </filter>
+        <g id="pine-sym">
+          <path d="M0,0 C-3,-17 3,-31 -2,-49" fill="none" stroke="#26251d" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M-1,-31 C7,-34 14,-32 20,-27" fill="none" stroke="#26251d" stroke-width="1.6" stroke-linecap="round"/>
+          <g fill="#26251d">
+            <path d="M-27,-19 C-16,-25 -4,-25 3,-22 C10,-25 20,-24 28,-18 C19,-14 9,-15 3,-17 C-4,-14 -17,-15 -27,-19 Z"/>
+            <path d="M-21,-32 C-12,-37 -3,-37 3,-34 C9,-37 17,-36 23,-31 C15,-27 7,-28 3,-30 C-3,-27 -13,-28 -21,-32 Z"/>
+            <path d="M-14,-44 C-7,-48 -1,-48 3,-45 C7,-48 13,-47 16,-43 C10,-40 5,-41 3,-42 C-2,-40 -8,-40 -14,-44 Z"/>
+          </g>
+        </g>
       </defs>
 
-      <!-- sky -->
+      <!-- hanji sky -->
       <rect width="390" height="844" fill="url(#sky)"/>
-      <!-- warm haze at horizon -->
-      <ellipse cx="196" cy="492" rx="250" ry="120" fill="url(#glow)" opacity=".9"/>
+      <ellipse cx="192" cy="548" rx="212" ry="104" fill="url(#glow)" opacity=".85"/>
 
-      <!-- distant ridges (behind the sun) -->
-      <g class="ridge-far" opacity=".9">
-        <path d="M-20,478 Q26,436 66,462 Q102,420 138,458 Q170,430 202,462 Q238,424 274,460 Q310,432 346,462 Q370,442 410,456 L410,560 L-20,560 Z"
-              fill="url(#rFar)" filter="url(#washBig)"/>
-        <path d="M-20,492 Q40,462 92,486 Q140,458 188,490 Q236,460 284,492 Q332,466 410,490 L410,580 L-20,580 Z"
-              fill="#6f8a7a" opacity=".26" filter="url(#washBig)"/>
+      <!-- distant peaks, behind the sun -->
+      <g class="ridge-far">
+        <path filter="url(#bMid)" d="M-20,508 Q16,470 44,488 Q68,458 94,484 Q118,452 146,486 Q172,460 198,490 Q224,462 252,492 Q278,466 306,494 Q332,470 360,498 Q386,478 410,494 L410,580 L-20,580 Z" fill="url(#rFar2)"/>
+        <path filter="url(#bSoft)" d="M-20,512 Q20,476 48,492 Q74,462 100,488 Q126,456 152,490 Q180,464 206,494 Q232,466 260,496 Q286,470 314,498 Q340,474 368,500 Q390,484 410,494 L410,584 L-20,584 Z" fill="url(#rFar)"/>
       </g>
 
-      <!-- sun -->
+      <!-- the sun -->
       <g class="sun-group">
-        <circle cx="196" cy="472" r="150" fill="url(#glow)"/>
-        <circle class="pulse" cx="196" cy="472" r="47" fill="url(#sunFill)"/>
-        <circle cx="196" cy="472" r="47" fill="none" stroke="#e9a583" stroke-opacity=".35" stroke-width="6" filter="url(#washMid)"/>
+        <circle cx="196" cy="541" r="138" fill="url(#glow)"/>
+        <circle class="pulse" cx="196" cy="541" r="43" fill="url(#sunFill)"/>
+        <circle cx="196" cy="541" r="43" fill="none" stroke="#eaa585" stroke-opacity=".3" stroke-width="7" filter="url(#bMid)"/>
       </g>
 
       <!-- middle ridge in front of the sun -->
       <g class="ridge-mid">
-        <path d="M-20,516 Q34,484 78,506 Q118,478 158,510 Q196,486 234,512 Q274,482 314,510 Q352,488 410,508 L410,600 L-20,600 Z"
-              fill="url(#rMid)" filter="url(#washMid)"/>
-        <path d="M-20,528 Q46,504 96,524 Q144,500 192,526 Q240,502 288,526 Q336,506 410,522 L410,600 L-20,600 Z"
-              fill="#3f5a4c" opacity=".5" filter="url(#washMid)"/>
+        <path d="M-20,562 Q24,534 60,554 Q98,526 136,558 Q170,532 208,560 Q246,534 284,562 Q320,538 354,560 Q382,546 410,558 L410,650 L-20,650 Z" fill="url(#rMid)" filter="url(#bSoft)"/>
+        <path d="M-20,562 Q24,534 60,554 Q98,526 136,558 Q170,532 208,560 Q246,534 284,562 Q320,538 354,560 Q382,546 410,558" fill="none" stroke="#3c5747" stroke-opacity=".38" stroke-width="1.3"/>
       </g>
 
-      <!-- mist band -->
+      <!-- drifting mist -->
       <g class="mist">
-        <rect x="-30" y="512" width="460" height="74" fill="url(#mistG)" filter="url(#washMid)" opacity=".85"/>
+        <rect x="-40" y="556" width="470" height="86" fill="url(#mistG)" filter="url(#bMid)" opacity=".7"/>
       </g>
 
       <!-- near ridge with pines -->
       <g class="ridge-near">
-        <path d="M-20,606 Q52,548 118,584 Q176,548 236,588 Q296,552 358,590 Q386,576 410,586 L410,844 L-20,844 Z"
-              fill="url(#rNear)" filter="url(#washSoft)"/>
-        <!-- pine cluster right -->
-        <g fill="#1f1e19" opacity=".82">
-          <path d="M330,586 q-2,-30 3,-44 l4,0 q-1,16 2,44 z"/>
-          <path d="M336,556 q-26,-4 -34,-18 q20,2 30,6 q-16,-10 -20,-22 q16,8 26,16 q-8,-14 -8,-24 q12,12 16,24 q4,-16 12,-24 q0,12 -6,24 q10,-8 24,-14 q-6,12 -20,20 q12,-2 26,0 q-12,12 -32,12 z"/>
-          <path d="M300,596 q-2,-24 2,-36 l3,0 q-1,12 2,36 z"/>
-          <path d="M304,572 q-20,-4 -26,-14 q16,2 24,5 q-13,-8 -16,-18 q13,7 21,13 q-6,-11 -6,-19 q9,9 12,19 q3,-12 10,-19 q0,10 -5,19 q8,-6 19,-11 q-5,9 -16,16 q9,-2 21,0 q-10,9 -26,9 z"/>
-        </g>
-        <!-- solitary pine left -->
-        <g fill="#1c1b16" opacity=".78">
-          <path d="M74,596 q-2,-26 2,-38 l3,0 q-1,12 2,38 z"/>
-          <path d="M78,572 q-24,-4 -31,-16 q19,2 27,6 q-15,-9 -18,-20 q15,8 24,15 q-7,-13 -7,-22 q11,11 14,22 q4,-14 11,-22 q0,11 -5,22 q10,-7 22,-13 q-6,11 -19,19 q11,-2 25,0 q-12,11 -30,11 z"/>
-        </g>
+        <path d="M-20,652 Q34,606 88,632 Q140,604 194,636 Q248,606 302,638 Q342,618 410,642 L410,844 L-20,844 Z" fill="url(#rNear)"/>
+        <path d="M-20,652 Q34,606 88,632 Q140,604 194,636 Q248,606 302,638 Q342,618 410,642" fill="none" stroke="#211f18" stroke-opacity=".5" stroke-width="1.2"/>
+        <use href="#pine-sym" transform="translate(252,632) scale(.62)" opacity=".55"/>
+        <use href="#pine-sym" transform="translate(74,626) scale(1.06)" opacity=".9"/>
+        <use href="#pine-sym" transform="translate(312,630) scale(.86)" opacity=".82"/>
+        <use href="#pine-sym" transform="translate(340,644) scale(1.12)" opacity=".88"/>
       </g>
 
-      <!-- paper returns at bottom -->
-      <rect x="-20" y="640" width="440" height="230" fill="url(#paperFade)"/>
+      <!-- water / paper returns -->
+      <rect x="-20" y="648" width="440" height="216" fill="url(#paperFade)"/>
+      <g stroke="#8b8272" stroke-opacity=".1" fill="none">
+        <path d="M40,742 Q120,736 200,741 Q280,746 352,740" stroke-width="1"/>
+        <path d="M68,760 Q140,755 210,759 Q280,763 336,758" stroke-width=".8"/>
+        <path d="M96,778 Q160,774 220,777 Q276,780 316,776" stroke-width=".7"/>
+      </g>
     </svg>
 
     <canvas id="gold" aria-hidden="true"></canvas>
