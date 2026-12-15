@@ -606,8 +606,9 @@ footer{
         <linearGradient id="sky" x1="0" y1="0" x2=".12" y2="1">
           <stop offset="0" stop-color="#fbf6ec"/>
           <stop offset="34%" stop-color="#f8f0e1"/>
-          <stop offset="66%" stop-color="#f3e7d2"/>
-          <stop offset="100%" stop-color="#eedfc4"/>
+          <stop offset="62%" stop-color="#f4e9d5"/>
+          <stop offset="82%" stop-color="#f2e8d8"/>
+          <stop offset="100%" stop-color="#f3ece0"/>
         </linearGradient>
         <radialGradient id="glow" cx="50%" cy="50%" r="50%">
           <stop offset="0" stop-color="#d4593f" stop-opacity=".28"/>
@@ -667,6 +668,16 @@ footer{
         <filter id="bMid" x="-20%" y="-20%" width="140%" height="140%">
           <feGaussianBlur stdDeviation="2.2"/>
         </filter>
+        <linearGradient id="maskGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#ffffff"/>
+          <stop offset=".52" stop-color="#ffffff"/>
+          <stop offset=".74" stop-color="#c8c8c8"/>
+          <stop offset=".9" stop-color="#000000"/>
+          <stop offset="1" stop-color="#000000"/>
+        </linearGradient>
+        <mask id="fadeNear" maskUnits="userSpaceOnUse" x="-20" y="620" width="440" height="224">
+          <rect x="-20" y="620" width="440" height="224" fill="url(#maskGrad)"/>
+        </mask>
         <g id="pine-sym">
           <path d="M0,3 C-3,-16 2,-34 -1,-58" fill="none" stroke="#1c1b15" stroke-width="2.8" stroke-linecap="round"/>
           <g fill="#1c1b15">
@@ -706,16 +717,15 @@ footer{
       </g>
 
       <!-- near hill with pines -->
-      <g class="ridge-near">
+      <g class="ridge-near" mask="url(#fadeNear)">
         <path filter="url(#inkNear)" fill="url(#rNear)"
               d="M-20,693 L-14,690 L-8,686 L-2,683 L4,680 L10,676 L16,673 L22,670 L28,667 L34,664 L40,661 L46,658 L52,656 L58,654 L64,652 L70,650 L76,648 L82,647 L88,646 L94,645 L100,644 L106,644 L112,644 L118,644 L124,644 L130,644 L136,645 L142,645 L148,646 L154,647 L160,647 L166,648 L172,648 L178,649 L184,649 L190,650 L196,650 L202,650 L208,650 L214,650 L220,650 L226,650 L232,650 L238,649 L244,649 L250,648 L256,647 L262,647 L268,646 L274,645 L280,643 L286,642 L292,641 L298,639 L304,638 L310,636 L316,635 L322,633 L328,632 L334,631 L340,631 L346,631 L352,631 L358,632 L364,634 L370,637 L376,640 L382,644 L388,649 L394,654 L400,659 L406,665 L410,844 L-20,844 Z"/>
-        <use href="#pine-sym" transform="translate(252,640) scale(.6)" opacity=".42"/>
-        <use href="#pine-sym" transform="translate(92,652) scale(1.05)" opacity=".92"/>
-        <use href="#pine-sym" transform="translate(302,646) scale(.82)" opacity=".8"/>
-        <use href="#pine-sym" transform="translate(334,656) scale(1.1)" opacity=".9"/>
+        <use href="#pine-sym" transform="translate(246,640) scale(.66)" opacity=".45"/>
+        <use href="#pine-sym" transform="translate(92,652) scale(1.22)" opacity=".92"/>
+        <use href="#pine-sym" transform="translate(298,646) scale(.94)" opacity=".82"/>
+        <use href="#pine-sym" transform="translate(336,656) scale(1.26)" opacity=".9"/>
       </g>
 
-      <rect x="-20" y="690" width="440" height="140" fill="url(#paperFade)"/>
       <g stroke="#8b8272" stroke-opacity=".08" fill="none">
         <path d="M44,764 Q122,759 200,763 Q278,767 350,761" stroke-width="1"/>
         <path d="M72,782 Q142,778 210,781 Q278,784 334,779" stroke-width=".8"/>
