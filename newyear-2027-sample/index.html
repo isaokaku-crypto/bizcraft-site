@@ -11,6 +11,14 @@
 <meta property="og:description" content="따뜻한 한지 위에 떠오르는 해, 그리고 평안의 인사. 비즈크래프트 디지털 연하장 샘플.">
 <meta property="og:url" content="https://isaokaku-crypto.github.io/bizcraft-site/newyear-2027-sample/">
 <meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://isaokaku-crypto.github.io/bizcraft-site/newyear-2027-sample/cover-bg.png">
+<meta property="og:image:secure_url" content="https://isaokaku-crypto.github.io/bizcraft-site/newyear-2027-sample/cover-bg.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="880">
+<meta property="og:image:height" content="1564">
+<meta property="og:image:alt" content="한지 위에 그려진 수묵 산수화 — 먹빛 소나무와 청자빛 산 능선, 금분">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="image" href="cover-bg.png" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
@@ -76,45 +84,95 @@ button{font:inherit;color:inherit;}
   background:var(--paper);
   container-type:size;
 }
-.scene{
+/* ---------- painted art layer ---------- */
+.cover-art{
   position:absolute;inset:0;
-  width:100%;height:100%;
-  display:block;
-}
-.scene .sun-group{
-  transform-box:fill-box;
-  transform-origin:center bottom;
-  transform:translateY(74px) scale(.92);
+  z-index:0;
+  background:var(--paper) url("cover-bg.png") 50% 18% / cover no-repeat;
+  transform:translateZ(0);
   opacity:0;
 }
-body.ready .scene .sun-group{
-  animation:sunRise 6s cubic-bezier(.18,.75,.24,1) .15s both;
+body.ready .cover-art{animation:artIn 1.9s cubic-bezier(.3,.7,.3,1) both;}
+@keyframes artIn{
+  from{opacity:0;transform:scale(1.045);}
+  to{opacity:1;transform:scale(1);}
 }
+/* paper wash over the sky, so the hanji meets the page colour cleanly */
+.cover-veil{
+  position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:
+    linear-gradient(180deg,
+      rgba(243,236,224,.78) 0%,
+      rgba(243,236,224,.52) 10%,
+      rgba(243,236,224,.18) 24%,
+      rgba(243,236,224,0) 40%);
+}
+/* the ink dissolves into the sheet at the foot of the cover */
+.cover-fade{
+  position:absolute;left:0;right:0;bottom:0;height:20%;z-index:2;pointer-events:none;
+  background:linear-gradient(to bottom,
+    rgba(243,236,224,0) 0%,
+    rgba(243,236,224,0) 26%,
+    rgba(243,236,224,.28) 55%,
+    rgba(243,236,224,.70) 82%,
+    rgba(243,236,224,.94) 95%,
+    var(--paper) 100%);
+}
+
+/* ---------- the rising sun ---------- */
+.sun{
+  position:absolute;
+  left:49%;
+  top:56.6%;
+  width:11cqw;
+  aspect-ratio:1/1;
+  transform:translate(-50%,-50%) translateY(58px) scale(.9);
+  transform-origin:center;
+  z-index:3;
+  opacity:0;
+  pointer-events:none;
+}
+body.ready .sun{animation:sunRise 6s cubic-bezier(.18,.75,.24,1) .15s both;}
 @keyframes sunRise{
-  0%{transform:translateY(74px) scale(.92);opacity:0;}
-  18%{opacity:.5;}
+  0%{transform:translate(-50%,-50%) translateY(58px) scale(.9);opacity:0;}
+  20%{opacity:.55;}
   55%{opacity:1;}
-  100%{transform:translateY(0) scale(1);opacity:1;}
+  100%{transform:translate(-50%,-50%) translateY(0) scale(1);opacity:1;}
 }
-.scene .pulse{
-  animation:pulse 9s ease-in-out infinite;
-  transform-box:fill-box;transform-origin:center;
+.sun i{position:absolute;display:block;border-radius:50%;}
+.sun .halo{
+  left:50%;top:50%;
+  width:380%;height:380%;
+  transform:translate(-50%,-50%);
+  background:radial-gradient(circle,
+    rgba(203,92,58,.26) 0%,
+    rgba(204,108,72,.16) 26%,
+    rgba(209,130,90,.07) 46%,
+    rgba(214,158,118,.02) 62%,
+    rgba(214,160,120,0) 72%);
+  filter:blur(6px);
+  animation:halo 11s ease-in-out infinite;
 }
-@keyframes pulse{0%,100%{opacity:.85;}50%{opacity:1;}}
-.scene .mist{
-  animation:drift 30s ease-in-out infinite alternate;
+@keyframes halo{0%,100%{opacity:.9;}50%{opacity:1;}}
+.sun .disc{
+  inset:0;
+  background:radial-gradient(circle at 43% 36%,
+    rgba(226,116,84,.98) 0%,
+    rgba(202,80,52,.97) 42%,
+    rgba(183,62,44,.95) 74%,
+    rgba(170,52,37,.92) 100%);
+  box-shadow:0 0 26px 10px rgba(196,96,66,.16), inset 0 -3px 9px rgba(148,44,28,.18), inset 0 3px 8px rgba(255,206,180,.16);
+  opacity:.94;
+  filter:blur(.85px) saturate(1.04);
+  animation:discPulse 9s ease-in-out infinite;
 }
-@keyframes drift{from{transform:translateX(-16px);}to{transform:translateX(18px);}}
-.ridge-far{animation:ridgeIn 3.2s ease-out .1s both;}
-.ridge-mid{animation:ridgeIn 3.2s ease-out .45s both;}
-.ridge-near{animation:ridgeIn 3.6s ease-out .8s both;}
-@keyframes ridgeIn{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:translateY(0);}}
+@keyframes discPulse{0%,100%{filter:blur(.85px) saturate(1.04) brightness(.99);}50%{filter:blur(.85px) saturate(1.04) brightness(1.07);}}
 
 #gold{
   position:absolute;inset:0;
   width:100%;height:100%;
   pointer-events:none;
-  z-index:3;
+  z-index:4;
 }
 
 .brand{
@@ -147,7 +205,7 @@ body.ready .scene .sun-group{
   align-items:center;
 }
 .eyebrow{
-  margin:0 0 22px;
+  margin:0 0 clamp(15px,2.3cqh,22px);
   font-size:10.5px;
   letter-spacing:.62em;
   text-indent:.62em;
@@ -164,7 +222,7 @@ body.ready .scene .sun-group{
 .eyebrow i:last-child{background:linear-gradient(270deg,transparent,rgba(35,33,29,.45));}
 .year{
   margin:0;
-  font-size:clamp(54px, 17.5vw, 78px);
+  font-size:clamp(48px, 8.6cqh, 78px);
   font-weight:200;
   letter-spacing:.05em;
   line-height:1;
@@ -172,8 +230,8 @@ body.ready .scene .sun-group{
   font-feature-settings:"lnum";
 }
 .ganji{
-  margin:16px 0 0;
-  font-size:14px;
+  margin:clamp(10px,1.9cqh,16px) 0 0;
+  font-size:clamp(12px, 1.65cqh, 14px);
   font-weight:300;
   letter-spacing:.5em;
   text-indent:.5em;
@@ -188,14 +246,14 @@ body.ready .scene .sun-group{
   color:var(--muted);
 }
 .brush-line{
-  margin:clamp(26px,6svh,54px) 0 0;
+  margin:clamp(22px,5.2cqh,54px) 0 0;
   opacity:0;
 }
 .brush-line svg{display:block;overflow:visible;}
 .bless{
-  margin:24px 0 0;
-  margin-top:3.2cqh;
-  font-size:clamp(23px, 6.6vw, 29px);
+  margin:clamp(18px,2.6cqh,24px) 0 0;
+  margin-top:clamp(18px,2.6cqh,24px);
+  font-size:clamp(22px, 3.45cqh, 29px);
   font-weight:400;
   line-height:1.78;
   letter-spacing:.2em;
@@ -232,17 +290,28 @@ body.ready .d5{animation-delay:2.75s;}
   align-items:center;
   gap:7px;
   text-decoration:none;
-  color:#5c5648;
+  color:#33302a;
+  filter:drop-shadow(0 1px 4px rgba(247,241,230,.9));
   opacity:0;
   transition:opacity .5s ease;
+}
+.scroll-hint::before{
+  content:"";
+  position:absolute;left:50%;top:52%;
+  width:168px;height:88px;
+  transform:translate(-50%,-50%);
+  background:radial-gradient(closest-side, rgba(246,240,230,.72) 0%, rgba(246,240,230,.42) 55%, rgba(246,240,230,0) 100%);
+  z-index:-1;
+  pointer-events:none;
 }
 body.ready .scroll-hint{opacity:.92;animation:hintFade 1.6s ease 3.4s both;}
 @keyframes hintFade{from{opacity:0;transform:translate(-50%,8px);}to{opacity:.92;transform:translate(-50%,0);}}
 .scroll-hint span{
-  font-size:9.5px;
-  letter-spacing:.44em;
-  text-indent:.44em;
-  color:#6b6455;
+  font-size:10px;
+  letter-spacing:.42em;
+  text-indent:.42em;
+  color:#33302a;
+  text-shadow:0 1px 10px rgba(247,241,230,1), 0 0 3px rgba(247,241,230,.95);
 }
 .scroll-hint svg{display:block;animation:bob 2.4s ease-in-out infinite;}
 @keyframes bob{0%,100%{transform:translateY(0);opacity:.55;}50%{transform:translateY(6px);opacity:1;}}
@@ -591,7 +660,8 @@ footer{
     transition-duration:.001ms !important;
   }
   .reveal{opacity:1;filter:none;transform:none;}
-  .sun-group{opacity:1;transform:none;}
+  .cover-art{opacity:1;}
+  .sun{opacity:1;transform:translate(-50%,-50%);}
 }
 </style>
 </head>
@@ -601,131 +671,14 @@ footer{
 
   <!-- ================= COVER ================= -->
   <header class="cover" id="cover">
-    <svg class="scene" viewBox="0 0 390 844" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-      <defs>
-        <linearGradient id="sky" x1="0" y1="0" x2=".12" y2="1">
-          <stop offset="0" stop-color="#fbf6ec"/>
-          <stop offset="34%" stop-color="#f8f0e1"/>
-          <stop offset="62%" stop-color="#f4e9d5"/>
-          <stop offset="82%" stop-color="#f2e8d8"/>
-          <stop offset="100%" stop-color="#f3ece0"/>
-        </linearGradient>
-        <radialGradient id="glow" cx="50%" cy="50%" r="50%">
-          <stop offset="0" stop-color="#d4593f" stop-opacity=".28"/>
-          <stop offset="50%" stop-color="#d98a63" stop-opacity=".12"/>
-          <stop offset="100%" stop-color="#e0ad84" stop-opacity="0"/>
-        </radialGradient>
-        <radialGradient id="sunFill" cx="46%" cy="42%" r="62%">
-          <stop offset="0" stop-color="#d2604a"/>
-          <stop offset="62%" stop-color="#c1472f"/>
-          <stop offset="100%" stop-color="#b13a2b"/>
-        </radialGradient>
-        <linearGradient id="rFar" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#82998a" stop-opacity=".30"/>
-          <stop offset="60%" stop-color="#82998a" stop-opacity=".12"/>
-          <stop offset="100%" stop-color="#82998a" stop-opacity="0"/>
-        </linearGradient>
-        <linearGradient id="rMid" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#54705c" stop-opacity=".52"/>
-          <stop offset="55%" stop-color="#54705c" stop-opacity=".26"/>
-          <stop offset="100%" stop-color="#54705c" stop-opacity=".03"/>
-        </linearGradient>
-        <linearGradient id="rNear" x1="0" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox">
-          <stop offset="0" stop-color="#23221b" stop-opacity=".92"/>
-          <stop offset=".26" stop-color="#27241c" stop-opacity=".78"/>
-          <stop offset=".42" stop-color="#2c2820" stop-opacity=".34"/>
-          <stop offset=".56" stop-color="#2f2a20" stop-opacity=".08"/>
-          <stop offset=".68" stop-color="#332d20" stop-opacity="0"/>
-          <stop offset="1" stop-color="#332d20" stop-opacity="0"/>
-        </linearGradient>
-        <linearGradient id="paperFade" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#f0e5d0" stop-opacity="0"/>
-          <stop offset=".22" stop-color="#f1e7d6" stop-opacity=".55"/>
-          <stop offset=".46" stop-color="#f3ece0" stop-opacity=".96"/>
-          <stop offset=".6" stop-color="#f3ece0" stop-opacity="1"/>
-          <stop offset="1" stop-color="#f3ece0" stop-opacity="1"/>
-        </linearGradient>
-        <linearGradient id="mistG" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#fdf9f1" stop-opacity="0"/>
-          <stop offset="45%" stop-color="#fdf9f1" stop-opacity=".62"/>
-          <stop offset="100%" stop-color="#fdf9f1" stop-opacity="0"/>
-        </linearGradient>
-        <filter id="inkFar" x="-25%" y="-25%" width="150%" height="150%">
-          <feTurbulence type="fractalNoise" baseFrequency="0.012 0.042" numOctaves="2" seed="7" result="n"/>
-          <feDisplacementMap in="SourceGraphic" in2="n" scale="15" xChannelSelector="R" yChannelSelector="G" result="d"/>
-          <feGaussianBlur in="d" stdDeviation="1.2"/>
-        </filter>
-        <filter id="inkMid" x="-25%" y="-25%" width="150%" height="150%">
-          <feTurbulence type="fractalNoise" baseFrequency="0.015 0.05" numOctaves="2" seed="21" result="n"/>
-          <feDisplacementMap in="SourceGraphic" in2="n" scale="10" xChannelSelector="R" yChannelSelector="G" result="d"/>
-          <feGaussianBlur in="d" stdDeviation="0.75"/>
-        </filter>
-        <filter id="inkNear" x="-20%" y="-20%" width="140%" height="140%">
-          <feTurbulence type="fractalNoise" baseFrequency="0.02 0.06" numOctaves="2" seed="33" result="n"/>
-          <feDisplacementMap in="SourceGraphic" in2="n" scale="6" xChannelSelector="R" yChannelSelector="G" result="d"/>
-          <feGaussianBlur in="d" stdDeviation="0.4"/>
-        </filter>
-        <filter id="bMid" x="-20%" y="-20%" width="140%" height="140%">
-          <feGaussianBlur stdDeviation="2.2"/>
-        </filter>
-        <linearGradient id="maskGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#ffffff"/>
-          <stop offset=".58" stop-color="#ffffff"/>
-          <stop offset=".78" stop-color="#b4b4b4"/>
-          <stop offset=".95" stop-color="#000000"/>
-          <stop offset="1" stop-color="#000000"/>
-        </linearGradient>
-        <mask id="fadeNear" maskUnits="userSpaceOnUse" x="-20" y="620" width="440" height="224">
-          <rect x="-20" y="620" width="440" height="224" fill="url(#maskGrad)"/>
-        </mask>
-        <g id="pine-sym" fill="#1b1a14">
-          <path d="M0,-66 L-10.5,-47 L-3.5,-48 L-15.5,-31 L-5.5,-32.5 L-21,-11 L-11,-12.5 L-24.5,4 L24.5,4 L11,-12.5 L21,-11 L5.5,-32.5 L15.5,-31 L3.5,-48 L10.5,-47 Z"/>
-          <rect x="-1.7" y="2" width="3.4" height="11" rx="1.7"/>
-        </g>
-      </defs>
+    <div class="cover-art" role="img" aria-label="한지 위에 그려진 수묵 산수화. 먹빛 소나무와 청자빛 산 능선, 은은한 금분"></div>
+    <div class="cover-veil" aria-hidden="true"></div>
+    <div class="cover-fade" aria-hidden="true"></div>
 
-      <rect width="390" height="844" fill="url(#sky)"/>
-      <ellipse cx="194" cy="560" rx="186" ry="92" fill="url(#glow)" opacity=".9"/>
-
-      <!-- far range -->
-      <path class="ridge-far" filter="url(#inkFar)" fill="url(#rFar)"
-            d="M-20,656 L-14,653 L-8,650 L-2,646 L4,643 L10,639 L16,636 L22,632 L28,629 L34,625 L40,621 L46,618 L52,615 L58,611 L64,608 L70,606 L76,603 L82,601 L88,599 L94,597 L100,596 L106,595 L112,594 L118,594 L124,595 L130,595 L136,596 L142,597 L148,598 L154,599 L160,600 L166,601 L172,601 L178,601 L184,601 L190,600 L196,600 L202,599 L208,598 L214,597 L220,596 L226,595 L232,594 L238,593 L244,592 L250,592 L256,591 L262,591 L268,590 L274,590 L280,589 L286,589 L292,588 L298,588 L304,587 L310,587 L316,587 L322,587 L328,588 L334,589 L340,590 L346,593 L352,595 L358,599 L364,603 L370,607 L376,612 L382,618 L388,623 L394,629 L400,635 L406,641 L410,844 L-20,844 Z"/>
-
-      <!-- the sun -->
-      <g class="sun-group">
-        <circle cx="196" cy="545" r="120" fill="url(#glow)"/>
-        <circle class="pulse" cx="196" cy="545" r="42" fill="url(#sunFill)"/>
-        <circle cx="196" cy="545" r="42" fill="none" stroke="#eba98b" stroke-opacity=".2" stroke-width="9" filter="url(#bMid)"/>
-      </g>
-
-      <!-- middle range, in front of the sun -->
-      <g class="ridge-mid">
-        <path filter="url(#inkMid)" fill="url(#rMid)"
-              d="M-20,645 L-14,640 L-8,634 L-2,629 L4,625 L10,620 L16,616 L22,613 L28,610 L34,607 L40,603 L46,600 L52,597 L58,593 L64,589 L70,585 L76,581 L82,578 L88,574 L94,571 L100,569 L106,567 L112,566 L118,566 L124,566 L130,566 L136,567 L142,568 L148,570 L154,571 L160,573 L166,574 L172,576 L178,577 L184,579 L190,580 L196,580 L202,581 L208,581 L214,581 L220,580 L226,580 L232,579 L238,578 L244,578 L250,577 L256,577 L262,576 L268,576 L274,576 L280,576 L286,575 L292,576 L298,576 L304,576 L310,576 L316,577 L322,578 L328,579 L334,580 L340,582 L346,583 L352,585 L358,588 L364,591 L370,594 L376,599 L382,604 L388,610 L394,617 L400,625 L406,633 L410,844 L-20,844 Z"/>
-        <path filter="url(#inkMid)" fill="none" stroke="#3f5a49" stroke-opacity=".22" stroke-width="1.1"
-              d="M-20,645 L-14,640 L-8,634 L-2,629 L4,625 L10,620 L16,616 L22,613 L28,610 L34,607 L40,603 L46,600 L52,597 L58,593 L64,589 L70,585 L76,581 L82,578 L88,574 L94,571 L100,569 L106,567 L112,566 L118,566 L124,566 L130,566 L136,567 L142,568 L148,570 L154,571 L160,573 L166,574 L172,576 L178,577 L184,579 L190,580 L196,580 L202,581 L208,581 L214,581 L220,580 L226,580 L232,579 L238,578 L244,578 L250,577 L256,577 L262,576 L268,576 L274,576 L280,576 L286,575 L292,576 L298,576 L304,576 L310,576 L316,577 L322,578 L328,579 L334,580 L340,582 L346,583 L352,585 L358,588 L364,591 L370,594 L376,599 L382,604 L388,610 L394,617 L400,625 L406,633"/>
-      </g>
-
-      <g class="mist">
-        <rect x="-40" y="592" width="470" height="76" fill="url(#mistG)" filter="url(#bMid)" opacity=".55"/>
-      </g>
-
-      <!-- near hill with pines -->
-      <g class="ridge-near" mask="url(#fadeNear)">
-<path filter="url(#inkNear)" fill="#232019"
-              d="M-20,693 L-14,690 L-8,686 L-2,683 L4,680 L10,676 L16,673 L22,670 L28,667 L34,664 L40,661 L46,658 L52,656 L58,654 L64,652 L70,650 L76,648 L82,647 L88,646 L94,645 L100,644 L106,644 L112,644 L118,644 L124,644 L130,644 L136,645 L142,645 L148,646 L154,647 L160,647 L166,648 L172,648 L178,649 L184,649 L190,650 L196,650 L202,650 L208,650 L214,650 L220,650 L226,650 L232,650 L238,649 L244,649 L250,648 L256,647 L262,647 L268,646 L274,645 L280,643 L286,642 L292,641 L298,639 L304,638 L310,636 L316,635 L322,633 L328,632 L334,631 L340,631 L346,631 L352,631 L358,632 L364,634 L370,637 L376,640 L382,644 L388,649 L394,654 L400,659 L406,665 L410,844 L-20,844 Z"/>
-        <use href="#pine-sym" transform="translate(248,636) scale(.62)" opacity=".42"/>
-        <use href="#pine-sym" transform="translate(90,644) scale(1.02)" opacity=".93"/>
-        <use href="#pine-sym" transform="translate(300,642) scale(.82)" opacity=".85"/>
-        <use href="#pine-sym" transform="translate(342,650) scale(1.12)" opacity=".9"/>
-      </g>
-
-      <g stroke="#8b8272" stroke-opacity=".08" fill="none">
-        <path d="M44,764 Q122,759 200,763 Q278,767 350,761" stroke-width="1"/>
-        <path d="M72,782 Q142,778 210,781 Q278,784 334,779" stroke-width=".8"/>
-        <path d="M100,800 Q162,796 220,799 Q274,802 314,798" stroke-width=".7"/>
-      </g>
-    </svg>
+    <div class="sun" aria-hidden="true">
+      <i class="halo"></i>
+      <i class="disc"></i>
+    </div>
 
     <canvas id="gold" aria-hidden="true"></canvas>
 
