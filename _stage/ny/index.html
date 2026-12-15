@@ -578,6 +578,38 @@ main{position:relative;z-index:5;}
 body.cover-nosun .sun{display:none;}
 .cover-fade{height:var(--cvr-fade-h,20%);}
 
+/* 표지 견본을 볼 때만: 인사말 뒤에 은은한 종이빛(어두운 표지는 먹빛) 받침 */
+body.cover-on .cover .bless{position:relative;z-index:0;}
+body.cover-on .cover .bless::before{
+  content:"";
+  position:absolute;
+  left:50%;top:50%;
+  width:136%;height:210%;
+  transform:translate(-50%,-50%);
+  border-radius:50%;
+  background:radial-gradient(closest-side,
+    rgba(246,240,229,.92) 0%,
+    rgba(246,240,229,.70) 40%,
+    rgba(246,240,229,.26) 70%,
+    rgba(246,240,229,0) 100%);
+  z-index:-1;
+  pointer-events:none;
+}
+body.cover-on.cover-dark .cover .bless::before{
+  background:radial-gradient(closest-side,
+    rgba(8,10,16,.88) 0%,
+    rgba(8,10,16,.62) 44%,
+    rgba(8,10,16,.2) 74%,
+    rgba(8,10,16,0) 100%);
+}
+body.cover-on.cover-warm .cover .bless::before{
+  background:radial-gradient(closest-side,
+    rgba(255,249,234,.94) 0%,
+    rgba(255,249,234,.74) 42%,
+    rgba(255,249,234,.28) 72%,
+    rgba(255,249,234,0) 100%);
+}
+
 /* 어두운 표지(04 밤매화 · 08 자주 연꽃): 상단 글자를 아이보리·금빛으로 */
 body.cover-dark .cover{background:var(--cvr-edge,#0b1020);}
 body.cover-dark .cover .cover-veil{
@@ -1260,6 +1292,7 @@ footer{
   function applyCover(id){
     var cfg = COVERS[id] || null;
     var b = document.body;
+    b.classList.toggle("cover-on", !!cfg);
     b.classList.toggle("cover-dark", !!(cfg && cfg.dark));
     b.classList.toggle("cover-warm", !!(cfg && cfg.warm));
     b.classList.toggle("cover-nosun", !!(cfg && !cfg.sun));
