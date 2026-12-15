@@ -1262,7 +1262,7 @@ footer{
     var b = document.body;
     b.classList.toggle("cover-dark", !!(cfg && cfg.dark));
     b.classList.toggle("cover-warm", !!(cfg && cfg.warm));
-    b.classList.toggle("cover-nosun", !(cfg && cfg.sun));
+    b.classList.toggle("cover-nosun", !!(cfg && !cfg.sun));
     if (cfg && cfg.edge) b.style.setProperty("--cvr-edge", cfg.edge); else b.style.removeProperty("--cvr-edge");
     if (cfg && cfg.veil) b.style.setProperty("--cvr-veil", cfg.veil); else b.style.removeProperty("--cvr-veil");
     if (cfg && cfg.fade) b.style.setProperty("--cvr-fade-h", cfg.fade); else b.style.removeProperty("--cvr-fade-h");
