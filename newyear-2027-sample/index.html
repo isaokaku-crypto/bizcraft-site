@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2027 정미년 새해 인사 · 비즈크래프트</title>
+<meta name="description" content="2027 정미년, 평안한 새해 되십시오. 비즈크래프트가 만든 움직이는 모바일 웹 비즈니스 연하장 샘플입니다.">
+<meta name="theme-color" content="#f3ece0">
+<meta property="og:type" content="website">
+<meta property="og:title" content="2027 정미년 새해 인사 · 비즈크래프트">
+<meta property="og:description" content="따뜻한 한지 위에 떠오르는 해, 그리고 평안의 인사. 비즈크래프트 디지털 연하장 샘플.">
+<meta property="og:url" content="https://isaokaku-crypto.github.io/bizcraft-site/newyear-2027-sample/">
+<meta property="og:locale" content="ko_KR">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f3ece0;
+  --paper-deep:#ece2d1;
+  --paper-soft:#f7f1e6;
+  --ink:#23211d;
+  --ink-soft:#4a463e;
+  --muted:#8b8272;
+  --celadon:#6e8b7b;
+  --red:#b3312a;
+  --red-warm:#c0513f;
+  --gold:#c9a227;
+  --gold-light:#e0c477;
+  --frame-w:440px;
+  --fs-body:17px;
+}
+*,*::before,*::after{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;}
+body{
+  margin:0;
+  background:#1f1e1b;
+  color:var(--ink);
+  font-family:"Noto Serif KR","Nanum Myeongjo","Apple SD Gothic Neo","Malgun Gothic",serif;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+a{color:inherit;}
+button{font:inherit;color:inherit;}
+
+/* ---------- frame ---------- */
+.frame{
+  position:relative;
+  width:100%;
+  max-width:var(--frame-w);
+  margin:0 auto;
+  background:var(--paper);
+  overflow:hidden;
+  isolation:isolate;
+}
+/* paper grain over everything, very light */
+.frame::after{
+  content:"";
+  position:absolute;inset:0;
+  pointer-events:none;
+  z-index:40;
+  opacity:.5;
+  mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='140' height='140' filter='url(%23n)' opacity='0.16'/></svg>");
+  background-size:140px 140px;
+}
+
+/* ---------- cover ---------- */
+.cover{
+  position:relative;
+  width:100%;
+  height:100vh;
+  height:100svh;
+  min-height:600px;
+  overflow:hidden;
+  background:var(--paper);
+}
+.scene{
+  position:absolute;inset:0;
+  width:100%;height:100%;
+  display:block;
+}
+.scene .sun-group{
+  transform-box:fill-box;
+  transform-origin:center bottom;
+  transform:translateY(74px) scale(.92);
+  opacity:0;
+}
+body.ready .scene .sun-group{
+  animation:sunRise 6s cubic-bezier(.18,.75,.24,1) .15s both;
+}
+@keyframes sunRise{
+  0%{transform:translateY(74px) scale(.92);opacity:0;}
+  18%{opacity:.5;}
+  55%{opacity:1;}
+  100%{transform:translateY(0) scale(1);opacity:1;}
+}
+.scene .pulse{
+  animation:pulse 9s ease-in-out infinite;
+  transform-box:fill-box;transform-origin:center;
+}
+@keyframes pulse{0%,100%{opacity:.85;}50%{opacity:1;}}
+.scene .mist{
+  animation:drift 30s ease-in-out infinite alternate;
+}
+@keyframes drift{from{transform:translateX(-16px);}to{transform:translateX(18px);}}
+.ridge-far{animation:ridgeIn 3.2s ease-out .1s both;}
+.ridge-mid{animation:ridgeIn 3.2s ease-out .45s both;}
+.ridge-near{animation:ridgeIn 3.6s ease-out .8s both;}
+@keyframes ridgeIn{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:translateY(0);}}
+
+#gold{
+  position:absolute;inset:0;
+  width:100%;height:100%;
+  pointer-events:none;
+  z-index:3;
+}
+
+.brand{
+  position:absolute;
+  top:calc(env(safe-area-inset-top, 0px) + 22px);
+  left:26px;
+  z-index:10;
+  font-size:10px;
+  letter-spacing:.34em;
+  color:var(--ink);
+  opacity:.5;
+  text-transform:uppercase;
+}
+.brand b{font-weight:500;letter-spacing:.3em;}
+
+.cover-inner{
+  position:absolute;inset:0;
+  z-index:8;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+  padding:0 30px;
+  pointer-events:none;
+}
+.cover-top{
+  margin-top:clamp(90px, 16svh, 170px);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+.eyebrow{
+  margin:0 0 22px;
+  font-size:10.5px;
+  letter-spacing:.62em;
+  text-indent:.62em;
+  color:var(--ink-soft);
+  opacity:.72;
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.eyebrow i{
+  display:block;width:26px;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(35,33,29,.45));
+}
+.eyebrow i:last-child{background:linear-gradient(270deg,transparent,rgba(35,33,29,.45));}
+.year{
+  margin:0;
+  font-size:clamp(58px, 19vw, 84px);
+  font-weight:200;
+  letter-spacing:.05em;
+  line-height:1;
+  color:var(--ink);
+  font-feature-settings:"lnum";
+}
+.ganji{
+  margin:20px 0 0;
+  font-size:14px;
+  font-weight:300;
+  letter-spacing:.5em;
+  text-indent:.5em;
+  color:#7c5f44;
+}
+.ganji small{
+  display:block;
+  margin-top:9px;
+  font-size:10px;
+  letter-spacing:.42em;
+  text-indent:.42em;
+  color:var(--muted);
+}
+.brush-line{
+  margin:clamp(26px,6svh,54px) 0 0;
+  opacity:0;
+}
+.brush-line svg{display:block;overflow:visible;}
+.bless{
+  margin:clamp(22px,4.4svh,40px) 0 0;
+  font-size:clamp(25px, 7.4vw, 32px);
+  font-weight:400;
+  line-height:1.78;
+  letter-spacing:.2em;
+  text-indent:.2em;
+  color:#1f1d19;
+  text-shadow:0 0 22px rgba(243,236,224,.9), 0 0 8px rgba(243,236,224,.7);
+}
+.bless span{display:block;}
+.bless span + span{margin-top:2px;}
+
+/* ink reveal */
+.reveal{opacity:0;filter:blur(9px);transform:translateY(16px);}
+body.ready .reveal{animation:inkIn 1.7s cubic-bezier(.22,.68,.24,1) both;}
+body.ready .d1{animation-delay:.35s;}
+body.ready .d2{animation-delay:.75s;}
+body.ready .d3{animation-delay:1.35s;}
+body.ready .d4{animation-delay:2.05s;}
+body.ready .d5{animation-delay:2.75s;}
+@keyframes inkIn{
+  from{opacity:0;filter:blur(9px);transform:translateY(16px);}
+  60%{filter:blur(1.2px);}
+  to{opacity:1;filter:blur(0);transform:translateY(0);}
+}
+
+/* scroll hint */
+.scroll-hint{
+  position:absolute;
+  left:50%;
+  bottom:calc(env(safe-area-inset-bottom, 0px) + 22px);
+  transform:translateX(-50%);
+  z-index:9;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:7px;
+  text-decoration:none;
+  color:#efe6d6;
+  opacity:0;
+  transition:opacity .5s ease;
+}
+body.ready .scroll-hint{opacity:.92;animation:hintFade 1.6s ease 3.4s both;}
+@keyframes hintFade{from{opacity:0;transform:translate(-50%,8px);}to{opacity:.92;transform:translate(-50%,0);}}
+.scroll-hint span{
+  font-size:9.5px;
+  letter-spacing:.44em;
+  text-indent:.44em;
+  color:rgba(247,239,226,.86);
+}
+.scroll-hint svg{display:block;animation:bob 2.4s ease-in-out infinite;}
+@keyframes bob{0%,100%{transform:translateY(0);opacity:.55;}50%{transform:translateY(6px);opacity:1;}}
+.scroll-hint.hidden{opacity:0 !important;animation:none;}
+
+/* ---------- BGM button ---------- */
+.bgm{
+  position:fixed;
+  z-index:60;
+  width:46px;height:46px;
+  border-radius:50%;
+  border:1px solid rgba(120,102,76,.28);
+  background:rgba(247,241,230,.82);
+  -webkit-backdrop-filter:blur(14px) saturate(1.2);
+  backdrop-filter:blur(14px) saturate(1.2);
+  box-shadow:0 6px 18px rgba(48,38,24,.16), inset 0 1px 0 rgba(255,255,255,.7);
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;
+  padding:0;
+  color:var(--ink-soft);
+  transition:transform .25s ease, box-shadow .25s ease, background .25s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.bgm:hover{transform:translateY(-1px);box-shadow:0 10px 22px rgba(48,38,24,.2);}
+.bgm:active{transform:scale(.95);}
+.bgm:focus-visible{outline:2px solid var(--red);outline-offset:3px;}
+.bgm .bars{display:flex;align-items:flex-end;gap:2.5px;height:16px;}
+.bgm .bars i{
+  display:block;width:2.5px;height:7px;border-radius:2px;
+  background:linear-gradient(180deg,var(--gold),#a9801c);
+  transform-origin:bottom;
+  transform:scaleY(.42);
+  transition:transform .3s ease;
+}
+.bgm.is-playing .bars i{animation:eq 1.15s ease-in-out infinite;}
+.bgm.is-playing .bars i:nth-child(2){animation-delay:.18s;}
+.bgm.is-playing .bars i:nth-child(3){animation-delay:.36s;}
+.bgm.is-playing .bars i:nth-child(4){animation-delay:.54s;}
+@keyframes eq{0%,100%{transform:scaleY(.35);}50%{transform:scaleY(1);}}
+.bgm .slash{
+  position:absolute;width:24px;height:1.5px;background:var(--ink-soft);
+  border-radius:2px;transform:rotate(-38deg);opacity:0;transition:opacity .25s ease;
+}
+.bgm:not(.is-playing) .slash{opacity:.55;}
+.bgm-hint{
+  position:fixed;
+  z-index:60;
+  top:calc(18px + env(safe-area-inset-top, 0px));
+  font-size:9.5px;
+  letter-spacing:.2em;
+  color:rgba(247,241,230,.9);
+  background:rgba(35,32,27,.72);
+  -webkit-backdrop-filter:blur(8px);
+  backdrop-filter:blur(8px);
+  padding:5px 9px;
+  border-radius:20px;
+  pointer-events:none;
+  opacity:0;
+  transition:opacity .6s ease;
+}
+.bgm-hint.show{opacity:1;}
+
+/* ---------- letter ---------- */
+main{position:relative;z-index:5;}
+.letter{
+  position:relative;
+  padding:64px 30px 26px;
+  background:linear-gradient(180deg, rgba(243,236,224,0) 0%, var(--paper) 12%, var(--paper-soft) 100%);
+  text-align:center;
+}
+.orn{
+  display:flex;align-items:center;justify-content:center;gap:9px;
+  color:var(--muted);
+  opacity:.9;
+}
+.orn i{display:block;width:38px;height:1px;background:currentColor;opacity:.5;}
+.orn b{font-size:11px;font-weight:400;letter-spacing:.3em;transform:rotate(45deg);display:block;}
+.honorific{
+  margin:26px 0 0;
+  font-size:12px;
+  letter-spacing:.34em;
+  text-indent:.34em;
+  color:var(--muted);
+}
+.greeting{
+  margin:22px auto 0;
+  max-width:19.2em;
+  font-size:var(--fs-body);
+  line-height:2.05;
+  font-weight:300;
+  letter-spacing:.005em;
+  color:#2c2924;
+  text-align:justify;
+  text-justify:inter-word;
+  word-break:keep-all;
+  transition:font-size .35s ease;
+}
+.letter.large{--fs-body:21px;}
+.letter.large .greeting{line-height:1.95;letter-spacing:.01em;}
+.letter.large .sign-name{font-size:19px;}
+
+.divider{
+  position:relative;
+  margin:34px auto 30px;
+  width:64px;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(35,33,29,.32),transparent);
+}
+.divider::after{
+  content:"";position:absolute;left:50%;top:50%;
+  width:5px;height:5px;border:1px solid rgba(179,49,42,.65);
+  transform:translate(-50%,-50%) rotate(45deg);
+  background:var(--paper-soft);
+}
+.sign{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:14px;
+  margin-top:4px;
+}
+.sign-name{
+  font-size:16.5px;
+  font-weight:500;
+  letter-spacing:.12em;
+  color:#26231e;
+  transition:font-size .35s ease;
+}
+.sign-name em{
+  display:block;
+  font-style:normal;
+  font-size:10.5px;
+  font-weight:300;
+  letter-spacing:.38em;
+  color:var(--muted);
+  margin-top:8px;
+}
+.seal{
+  flex:0 0 auto;
+  transform:rotate(-4deg);
+  filter:drop-shadow(0 2px 4px rgba(140,40,30,.18));
+}
+.date{
+  margin:30px 0 0;
+  font-size:10.5px;
+  letter-spacing:.3em;
+  text-indent:.3em;
+  color:var(--muted);
+  opacity:.85;
+}
+
+/* ---------- toolbar (big text) ---------- */
+.toolbar{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  margin:34px 0 0;
+  flex-wrap:wrap;
+}
+.chip{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:10px 16px 10px 13px;
+  border-radius:999px;
+  border:1px solid rgba(120,102,76,.32);
+  background:rgba(255,252,246,.72);
+  color:var(--ink-soft);
+  font-size:12.5px;
+  letter-spacing:.08em;
+  cursor:pointer;
+  transition:background .25s ease, color .25s ease, border-color .25s ease, transform .2s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.chip:hover{transform:translateY(-1px);}
+.chip:active{transform:scale(.97);}
+.chip:focus-visible{outline:2px solid var(--red);outline-offset:3px;}
+.chip .ga{
+  font-size:15px;font-weight:600;line-height:1;
+  color:#6a5a42;
+}
+.chip[aria-pressed="true"]{
+  background:var(--ink);
+  border-color:var(--ink);
+  color:#f6efe2;
+}
+.chip[aria-pressed="true"] .ga{color:var(--gold-light);}
+
+/* ---------- actions ---------- */
+.actions{
+  padding:8px 26px 0;
+}
+.sec-title{
+  display:flex;align-items:center;gap:12px;
+  margin:26px 0 20px;
+  font-size:10.5px;
+  font-weight:400;
+  letter-spacing:.46em;
+  text-indent:.46em;
+  color:var(--muted);
+  justify-content:center;
+}
+.sec-title::before,.sec-title::after{
+  content:"";height:1px;flex:1;max-width:52px;
+  background:linear-gradient(90deg,transparent,rgba(139,130,114,.5));
+}
+.sec-title::after{background:linear-gradient(270deg,transparent,rgba(139,130,114,.5));}
+
+.btn-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.btn{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:4px;
+  min-height:62px;
+  padding:13px 12px;
+  border-radius:14px;
+  border:1px solid rgba(120,102,76,.3);
+  background:rgba(255,252,246,.8);
+  color:#2a2721;
+  font-size:14px;
+  letter-spacing:.06em;
+  text-decoration:none;
+  cursor:pointer;
+  transition:transform .2s ease, box-shadow .25s ease, background .25s ease, border-color .25s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.btn:hover{transform:translateY(-1.5px);box-shadow:0 8px 18px rgba(60,45,28,.1);background:#fffdf8;}
+.btn:active{transform:scale(.98);}
+.btn:focus-visible{outline:2px solid var(--red);outline-offset:3px;}
+.btn small{
+  font-size:10px;
+  letter-spacing:.12em;
+  color:var(--muted);
+  font-weight:300;
+}
+.btn.primary{
+  background:linear-gradient(160deg,#2b2822,#1e1c18);
+  border-color:#1e1c18;
+  color:#f6efe2;
+  box-shadow:0 8px 20px rgba(35,30,24,.24), inset 0 1px 0 rgba(255,255,255,.08);
+}
+.btn.primary small{color:rgba(230,216,190,.72);}
+.btn.primary:hover{background:linear-gradient(160deg,#35312a,#24211c);}
+.btn.wide{grid-column:1 / -1;flex-direction:row;gap:9px;min-height:52px;}
+.btn svg{flex:0 0 auto;opacity:.85;}
+
+.note{
+  margin:16px auto 0;
+  max-width:26em;
+  font-size:10.5px;
+  line-height:1.85;
+  letter-spacing:.02em;
+  color:var(--muted);
+  text-align:center;
+  word-break:keep-all;
+}
+
+/* ---------- footer ---------- */
+footer{
+  margin-top:34px;
+  padding:24px 26px calc(34px + env(safe-area-inset-bottom, 0px));
+  border-top:1px solid rgba(120,102,76,.16);
+  text-align:center;
+  background:var(--paper);
+}
+.watermark{
+  margin:0;
+  font-size:10.5px;
+  line-height:1.9;
+  letter-spacing:.04em;
+  color:#9a917f;
+  word-break:keep-all;
+}
+.watermark b{font-weight:500;color:#7d7361;letter-spacing:.18em;}
+.foot-brand{
+  margin:14px 0 0;
+  font-size:9px;
+  letter-spacing:.44em;
+  text-indent:.44em;
+  color:#b3a894;
+}
+
+/* ---------- scroll reveal for sections ---------- */
+.soft-reveal{opacity:0;transform:translateY(22px);transition:opacity 1s ease, transform 1s cubic-bezier(.2,.7,.2,1);}
+.soft-reveal.in{opacity:1;transform:none;}
+
+/* ---------- toast ---------- */
+.toast{
+  position:fixed;
+  left:50%;bottom:28px;
+  transform:translate(-50%,14px);
+  z-index:80;
+  padding:10px 18px;
+  border-radius:999px;
+  background:rgba(35,32,27,.9);
+  color:#f6efe2;
+  font-size:12px;
+  letter-spacing:.06em;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .3s ease, transform .3s ease;
+  -webkit-backdrop-filter:blur(8px);
+  backdrop-filter:blur(8px);
+}
+.toast.show{opacity:1;transform:translate(-50%,0);}
+
+/* ---------- desktop card view ---------- */
+@media (min-width:780px){
+  body{
+    background:
+      radial-gradient(1200px 700px at 50% -10%, #33302a 0%, #1e1d1a 55%, #161512 100%);
+    padding:40px 0 56px;
+  }
+  body::before{
+    content:"";
+    position:fixed;inset:0;pointer-events:none;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/><feColorMatrix type='saturate' values='0'/></filter><rect width='160' height='160' filter='url(%23n)' opacity='0.05'/></svg>");
+    opacity:.7;
+  }
+  .frame{
+    border-radius:28px;
+    box-shadow:
+      0 40px 90px rgba(0,0,0,.6),
+      0 4px 14px rgba(0,0,0,.35),
+      0 0 0 1px rgba(255,245,225,.08);
+    overflow:hidden;
+  }
+  .cover{height:min(872px, 86vh);min-height:660px;max-height:872px;}
+  .bgm{position:absolute;right:20px;top:22px;}
+  .bgm-hint{position:absolute;right:78px;top:30px;}
+  .scroll-hint{bottom:22px;}
+}
+@media (max-width:779px){
+  .bgm{right:18px;top:calc(18px + env(safe-area-inset-top, 0px));}
+  .bgm-hint{right:76px;top:calc(26px + env(safe-area-inset-top, 0px));}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation-duration:.001ms !important;
+    animation-delay:0ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.001ms !important;
+  }
+  .reveal{opacity:1;filter:none;transform:none;}
+  .sun-group{opacity:1;transform:none;}
+}
+</style>
+</head>
+<body>
+
+<div class="frame">
+
+  <!-- ================= COVER ================= -->
+  <header class="cover" id="cover">
+    <svg class="scene" viewBox="0 0 390 844" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2=".18" y2="1">
+          <stop offset="0" stop-color="#f8f2e6"/>
+          <stop offset="42%" stop-color="#f5ecdc"/>
+          <stop offset="72%" stop-color="#f0e3cc"/>
+          <stop offset="100%" stop-color="#e9d9bd"/>
+        </linearGradient>
+        <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+          <stop offset="0" stop-color="#d8604a" stop-opacity=".42"/>
+          <stop offset="42%" stop-color="#dd8b6a" stop-opacity=".2"/>
+          <stop offset="100%" stop-color="#e3b190" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="sunFill" cx="40%" cy="34%" r="66%">
+          <stop offset="0" stop-color="#ef9a76"/>
+          <stop offset="38%" stop-color="#dc6a4e"/>
+          <stop offset="72%" stop-color="#c44733"/>
+          <stop offset="100%" stop-color="#a82d26"/>
+        </radialGradient>
+        <linearGradient id="rFar" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#7f9889" stop-opacity=".5"/>
+          <stop offset="100%" stop-color="#7f9889" stop-opacity=".12"/>
+        </linearGradient>
+        <linearGradient id="rMid" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#55705f" stop-opacity=".68"/>
+          <stop offset="100%" stop-color="#55705f" stop-opacity=".2"/>
+        </linearGradient>
+        <linearGradient id="rNear" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#2e2d27" stop-opacity=".92"/>
+          <stop offset="58%" stop-color="#353227" stop-opacity=".86"/>
+          <stop offset="100%" stop-color="#3b3529" stop-opacity=".55"/>
+        </linearGradient>
+        <linearGradient id="paperFade" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#f0e5d2" stop-opacity="0"/>
+          <stop offset="55%" stop-color="#f0e5d2" stop-opacity=".55"/>
+          <stop offset="100%" stop-color="#f3ece0" stop-opacity="1"/>
+        </linearGradient>
+        <linearGradient id="mistG" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#fbf6ec" stop-opacity="0"/>
+          <stop offset="45%" stop-color="#fbf6ec" stop-opacity=".72"/>
+          <stop offset="100%" stop-color="#fbf6ec" stop-opacity="0"/>
+        </linearGradient>
+        <filter id="washBig" x="-25%" y="-25%" width="150%" height="150%">
+          <feGaussianBlur stdDeviation="7"/>
+        </filter>
+        <filter id="washMid" x="-20%" y="-20%" width="140%" height="140%">
+          <feGaussianBlur stdDeviation="2.6"/>
+        </filter>
+        <filter id="washSoft" x="-20%" y="-20%" width="140%" height="140%">
+          <feGaussianBlur stdDeviation="1.1"/>
+        </filter>
+      </defs>
+
+      <!-- sky -->
+      <rect width="390" height="844" fill="url(#sky)"/>
+      <!-- warm haze at horizon -->
+      <ellipse cx="196" cy="492" rx="250" ry="120" fill="url(#glow)" opacity=".9"/>
+
+      <!-- distant ridges (behind the sun) -->
+      <g class="ridge-far" opacity=".9">
+        <path d="M-20,478 Q26,436 66,462 Q102,420 138,458 Q170,430 202,462 Q238,424 274,460 Q310,432 346,462 Q370,442 410,456 L410,560 L-20,560 Z"
+              fill="url(#rFar)" filter="url(#washBig)"/>
+        <path d="M-20,492 Q40,462 92,486 Q140,458 188,490 Q236,460 284,492 Q332,466 410,490 L410,580 L-20,580 Z"
+              fill="#6f8a7a" opacity=".26" filter="url(#washBig)"/>
+      </g>
+
+      <!-- sun -->
+      <g class="sun-group">
+        <circle cx="196" cy="472" r="150" fill="url(#glow)"/>
+        <circle class="pulse" cx="196" cy="472" r="47" fill="url(#sunFill)"/>
+        <circle cx="196" cy="472" r="47" fill="none" stroke="#e9a583" stroke-opacity=".35" stroke-width="6" filter="url(#washMid)"/>
+      </g>
+
+      <!-- middle ridge in front of the sun -->
+      <g class="ridge-mid">
+        <path d="M-20,516 Q34,484 78,506 Q118,478 158,510 Q196,486 234,512 Q274,482 314,510 Q352,488 410,508 L410,600 L-20,600 Z"
+              fill="url(#rMid)" filter="url(#washMid)"/>
+        <path d="M-20,528 Q46,504 96,524 Q144,500 192,526 Q240,502 288,526 Q336,506 410,522 L410,600 L-20,600 Z"
+              fill="#3f5a4c" opacity=".5" filter="url(#washMid)"/>
+      </g>
+
+      <!-- mist band -->
+      <g class="mist">
+        <rect x="-30" y="512" width="460" height="74" fill="url(#mistG)" filter="url(#washMid)" opacity=".85"/>
+      </g>
+
+      <!-- near ridge with pines -->
+      <g class="ridge-near">
+        <path d="M-20,606 Q52,548 118,584 Q176,548 236,588 Q296,552 358,590 Q386,576 410,586 L410,844 L-20,844 Z"
+              fill="url(#rNear)" filter="url(#washSoft)"/>
+        <!-- pine cluster right -->
+        <g fill="#1f1e19" opacity=".82">
+          <path d="M330,586 q-2,-30 3,-44 l4,0 q-1,16 2,44 z"/>
+          <path d="M336,556 q-26,-4 -34,-18 q20,2 30,6 q-16,-10 -20,-22 q16,8 26,16 q-8,-14 -8,-24 q12,12 16,24 q4,-16 12,-24 q0,12 -6,24 q10,-8 24,-14 q-6,12 -20,20 q12,-2 26,0 q-12,12 -32,12 z"/>
+          <path d="M300,596 q-2,-24 2,-36 l3,0 q-1,12 2,36 z"/>
+          <path d="M304,572 q-20,-4 -26,-14 q16,2 24,5 q-13,-8 -16,-18 q13,7 21,13 q-6,-11 -6,-19 q9,9 12,19 q3,-12 10,-19 q0,10 -5,19 q8,-6 19,-11 q-5,9 -16,16 q9,-2 21,0 q-10,9 -26,9 z"/>
+        </g>
+        <!-- solitary pine left -->
+        <g fill="#1c1b16" opacity=".78">
+          <path d="M74,596 q-2,-26 2,-38 l3,0 q-1,12 2,38 z"/>
+          <path d="M78,572 q-24,-4 -31,-16 q19,2 27,6 q-15,-9 -18,-20 q15,8 24,15 q-7,-13 -7,-22 q11,11 14,22 q4,-14 11,-22 q0,11 -5,22 q10,-7 22,-13 q-6,11 -19,19 q11,-2 25,0 q-12,11 -30,11 z"/>
+        </g>
+      </g>
+
+      <!-- paper returns at bottom -->
+      <rect x="-20" y="640" width="440" height="230" fill="url(#paperFade)"/>
+    </svg>
+
+    <canvas id="gold" aria-hidden="true"></canvas>
+
+    <p class="brand"><b>BIZCRAFT</b></p>
+
+    <div class="cover-inner">
+      <div class="cover-top">
+        <p class="eyebrow reveal d1"><i></i>새해 인사<i></i></p>
+        <h1 class="year reveal d2">2027</h1>
+        <p class="ganji reveal d3">丁 未 年<small>정 미 년</small></p>
+        <div class="brush-line reveal d4">
+          <svg width="132" height="12" viewBox="0 0 132 12" aria-hidden="true">
+            <path d="M3,7.5 C25,3.2 44,9.4 66,6.1 C88,2.8 108,8.6 129,5.2" fill="none" stroke="#2a2823" stroke-width="1.5" stroke-linecap="round" opacity=".55"/>
+            <path d="M14,10.4 C34,7.4 52,11 72,8.6 C92,6.2 110,10 122,8.2" fill="none" stroke="#2a2823" stroke-width=".7" stroke-linecap="round" opacity=".28"/>
+          </svg>
+        </div>
+      </div>
+      <p class="bless reveal d5"><span>평안한 새해</span><span>되십시오</span></p>
+    </div>
+
+    <a class="scroll-hint" href="#letter" id="scrollHint" aria-label="인사말 보기">
+      <span>아래로</span>
+      <svg width="18" height="22" viewBox="0 0 18 22" fill="none" aria-hidden="true">
+        <path d="M9 2v15" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+        <path d="M3.4 12.2 9 17.8l5.6-5.6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </a>
+  </header>
+
+  <!-- ================= LETTER ================= -->
+  <main>
+    <section class="letter" id="letter">
+      <div class="orn soft-reveal"><i></i><b>◆</b><i></i></div>
+      <p class="honorific soft-reveal">귀한 손님께</p>
+      <p class="greeting soft-reveal" id="greeting">지난 한 해 보내주신 깊은 신뢰와 성원에 진심으로 감사드립니다. 2027년 정미년 새해에는 하시는 모든 일에 더 큰 결실과 평안이 가득하시길 기원합니다.</p>
+
+      <div class="divider soft-reveal"></div>
+
+      <div class="sign soft-reveal">
+        <svg class="seal" width="52" height="52" viewBox="0 0 52 52" aria-label="낙관 도장" role="img">
+          <rect x="1.5" y="1.5" width="49" height="49" rx="6" fill="#b3312a"/>
+          <rect x="4.6" y="4.6" width="42.8" height="42.8" rx="4" fill="none" stroke="#f7ece0" stroke-opacity=".62" stroke-width="1"/>
+          <g fill="#fdf3e7" font-family="'Noto Serif KR',serif" font-size="17" font-weight="600" text-anchor="middle">
+            <text x="26" y="24">拜</text>
+            <text x="26" y="43">年</text>
+          </g>
+        </svg>
+        <p class="sign-name">비즈크래프트 임직원 일동<em>올 림</em></p>
+      </div>
+
+      <p class="date soft-reveal">2026년 12월 · 정미년을 기다리며</p>
+
+      <div class="toolbar soft-reveal">
+        <button class="chip" id="bigText" type="button" aria-pressed="false" aria-controls="letter">
+          <span class="ga" aria-hidden="true">가</span>
+          <span id="bigTextLabel">큰 글씨 보기</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="actions">
+      <h2 class="sec-title soft-reveal">연락하기</h2>
+      <div class="btn-grid soft-reveal">
+        <a class="btn primary" href="tel:0200000000" id="callBtn">
+          <span>전화 걸기</span>
+          <small>샘플 02-0000-0000</small>
+        </a>
+        <a class="btn" href="https://isaokaku-crypto.github.io/bizcraft-site/" target="_blank" rel="noopener noreferrer">
+          <span>홈페이지</span>
+          <small>bizcraft-site</small>
+        </a>
+        <button class="btn wide" id="replayBtn" type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M3.5 12a8.5 8.5 0 1 0 2.7-6.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M3.2 4.6v4.6h4.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>오프닝 다시 보기</span>
+        </button>
+      </div>
+      <p class="note">※ 전화 버튼은 샘플 번호(02-0000-0000)로 연결됩니다. 실제 제작 시에는 고객사 대표번호·담당자 번호로 연결해 드립니다.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p class="watermark">본 샘플은 <b>비즈크래프트</b> 맞춤 디지털 연하장 제작 예시입니다.<br>문구·사진·로고·배경음악·색상을 고객사에 맞추어 제작해 드립니다.</p>
+    <p class="foot-brand">BIZCRAFT · 2027</p>
+  </footer>
+
+  <button class="bgm" id="bgmBtn" type="button" aria-label="배경음악 켜기" aria-pressed="false" title="배경음악">
+    <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    <span class="slash" aria-hidden="true"></span>
+  </button>
+  <span class="bgm-hint" id="bgmHint" aria-hidden="true">배경음악</span>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div>
+
+<audio id="bgm" src="bgm.mp3" loop preload="none" playsinline></audio>
+
+<script>
+(function(){
+  "use strict";
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- opening sequence ---------- */
+  function startOpening(){
+    document.body.classList.remove("ready");
+    // force reflow so CSS animations restart
+    void document.body.offsetWidth;
+    requestAnimationFrame(function(){ document.body.classList.add("ready"); });
+  }
+  startOpening();
+
+  /* ---------- toasts ---------- */
+  var toastEl = document.getElementById("toast"), toastTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove("show"); }, 2200);
+  }
+
+  /* ---------- gold leaf particles ---------- */
+  var cv = document.getElementById("gold");
+  var ctx = cv.getContext("2d");
+  var parts = [], W = 0, H = 0, DPR = 1, rafId = null, lastT = 0, visible = true;
+
+  function sizeCanvas(){
+    var box = cv.getBoundingClientRect();
+    W = Math.max(1, Math.round(box.width));
+    H = Math.max(1, Math.round(box.height));
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    cv.width = Math.round(W * DPR);
+    cv.height = Math.round(H * DPR);
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  }
+
+  function makeParticle(seeded){
+    return {
+      x: Math.random() * W,
+      y: seeded ? Math.random() * H : H + 10 + Math.random() * 40,
+      r: 0.7 + Math.random() * 1.9,
+      vy: -(0.10 + Math.random() * 0.30),
+      drift: 0.12 + Math.random() * 0.4,
+      phase: Math.random() * Math.PI * 2,
+      tw: 0.6 + Math.random() * 1.4,
+      a: 0.18 + Math.random() * 0.55,
+      big: Math.random() < 0.16
+    };
+  }
+
+  function seedParticles(){
+    var n = reduce ? 0 : Math.max(14, Math.round(W * H / 11000));
+    parts = [];
+    for (var i = 0; i < n; i++) parts.push(makeParticle(true));
+  }
+
+  function draw(t){
+    var dt = lastT ? Math.min(48, t - lastT) : 16;
+    lastT = t;
+    var step = dt / 16.67;
+    ctx.clearRect(0, 0, W, H);
+    for (var i = 0; i < parts.length; i++){
+      var p = parts[i];
+      p.y += p.vy * step;
+      p.phase += 0.012 * p.tw * step;
+      var x = p.x + Math.sin(p.phase) * p.drift * 8;
+      if (p.y < -20){ parts[i] = makeParticle(false); continue; }
+      var twinkle = 0.55 + 0.45 * Math.sin(p.phase * 1.7);
+      var alpha = p.a * twinkle;
+      if (p.big){
+        var g = ctx.createRadialGradient(x, p.y, 0, x, p.y, p.r * 5.5);
+        g.addColorStop(0, "rgba(226,196,122," + (alpha * 0.9).toFixed(3) + ")");
+        g.addColorStop(0.45, "rgba(201,162,39," + (alpha * 0.35).toFixed(3) + ")");
+        g.addColorStop(1, "rgba(201,162,39,0)");
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(x, p.y, p.r * 5.5, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        ctx.fillStyle = "rgba(214,175,72," + alpha.toFixed(3) + ")";
+        ctx.beginPath();
+        ctx.arc(x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+    rafId = requestAnimationFrame(draw);
+  }
+
+  function startGold(){
+    if (rafId || !parts.length) return;
+    lastT = 0;
+    rafId = requestAnimationFrame(draw);
+  }
+  function stopGold(){
+    if (rafId) cancelAnimationFrame(rafId);
+    rafId = null;
+  }
+
+  sizeCanvas();
+  seedParticles();
+  if (parts.length) startGold();
+
+  var resizeTimer = null;
+  window.addEventListener("resize", function(){
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function(){
+      sizeCanvas();
+      seedParticles();
+    }, 200);
+  });
+
+  /* pause particles when the cover is off-screen */
+  var cover = document.getElementById("cover");
+  if ("IntersectionObserver" in window){
+    new IntersectionObserver(function(entries){
+      visible = entries[0].isIntersecting;
+      if (visible) startGold(); else stopGold();
+    }, { threshold: 0.02 }).observe(cover);
+  }
+  document.addEventListener("visibilitychange", function(){
+    if (document.hidden) stopGold();
+    else if (visible) startGold();
+  });
+
+  /* ---------- BGM ---------- */
+  var audio = document.getElementById("bgm");
+  var bgmBtn = document.getElementById("bgmBtn");
+  var bgmHint = document.getElementById("bgmHint");
+  var hintShown = false;
+
+  audio.volume = 0.5;
+
+  function setPlaying(on){
+    bgmBtn.classList.toggle("is-playing", on);
+    bgmBtn.setAttribute("aria-pressed", on ? "true" : "false");
+    bgmBtn.setAttribute("aria-label", on ? "배경음악 끄기" : "배경음악 켜기");
+    bgmHint.classList.remove("show");
+  }
+
+  bgmBtn.addEventListener("click", function(){
+    if (audio.paused){
+      audio.play().then(function(){
+        setPlaying(true);
+        toast("배경음악을 켰습니다");
+      }).catch(function(){
+        toast("음악을 재생할 수 없습니다");
+      });
+    } else {
+      audio.pause();
+      setPlaying(false);
+      toast("배경음악을 껐습니다");
+    }
+  });
+
+  audio.addEventListener("play", function(){ setPlaying(true); });
+  audio.addEventListener("pause", function(){ setPlaying(false); });
+  audio.addEventListener("error", function(){ /* leave silent */ });
+
+  /* first-visit nudge toward the music button */
+  if (!reduce){
+    setTimeout(function(){
+      if (hintShown || !audio.paused) return;
+      bgmHint.classList.add("show");
+      hintShown = true;
+      setTimeout(function(){ bgmHint.classList.remove("show"); }, 4200);
+    }, 3600);
+  }
+
+  /* ---------- big text toggle ---------- */
+  var letter = document.getElementById("letter");
+  var bigBtn = document.getElementById("bigText");
+  var bigLabel = document.getElementById("bigTextLabel");
+  bigBtn.addEventListener("click", function(){
+    var on = !letter.classList.contains("large");
+    letter.classList.toggle("large", on);
+    bigBtn.setAttribute("aria-pressed", on ? "true" : "false");
+    bigLabel.textContent = on ? "기본 글씨로" : "큰 글씨 보기";
+    toast(on ? "본문 글씨를 크게 보여 드립니다" : "기본 글씨 크기로 되돌렸습니다");
+  });
+
+  /* ---------- replay opening ---------- */
+  document.getElementById("replayBtn").addEventListener("click", function(){
+    window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+    startOpening();
+    setTimeout(function(){
+      if (parts.length){ parts = []; seedParticles(); startGold(); }
+    }, 120);
+    toast("오프닝을 다시 시작합니다");
+  });
+
+  /* ---------- scroll hint hide ---------- */
+  var hint = document.getElementById("scrollHint");
+  window.addEventListener("scroll", function(){
+    if (window.scrollY > 40) hint.classList.add("hidden");
+    else hint.classList.remove("hidden");
+  }, { passive: true });
+
+  /* ---------- section reveal ---------- */
+  var items = document.querySelectorAll(".soft-reveal");
+  if ("IntersectionObserver" in window && !reduce){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting){
+          e.target.classList.add("in");
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
+    items.forEach(function(el, i){
+      el.style.transitionDelay = Math.min(i * 70, 420) + "ms";
+      io.observe(el);
+    });
+  } else {
+    items.forEach(function(el){ el.classList.add("in"); });
+  }
+
+  /* ---------- smooth anchor ---------- */
+  hint.addEventListener("click", function(e){
+    if (reduce) return;
+    e.preventDefault();
+    var target = document.getElementById("letter");
+    if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+})();
+</script>
+</body>
+</html>
