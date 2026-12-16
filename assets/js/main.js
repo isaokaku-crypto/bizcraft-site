@@ -413,11 +413,12 @@
     }
 
     var K = T.payloadKeys;
+    var serviceValue = serviceSelect.value;
     var payload = {};
     payload[K.name] = $('#fName').value.trim();
     payload[K.org] = $('#fOrg').value.trim() || T.dash;
     payload[K.contact] = contact;
-    payload[K.service] = serviceSelect.value;
+    payload[K.service] = serviceValue;
     payload[K.budget] = $('#fBudget').value || T.unset;
     payload[K.memo] = $('#fMemo').value.trim() || T.dash;
     payload[K.page] = location.href;
@@ -425,6 +426,32 @@
     payload._template = 'table';
     payload._captcha = 'false';
     if (EMAIL.test(contact)) payload._replyto = contact;
+
+    // GA4 유입(UTM) 값: 방문 시 sessionStorage에 보관해 둔 값을 숨은 필드로 함께 전송합니다.
+    var utm = {
+      utm_source: 'direct',
+      utm_medium: 'none',
+      utm_campaign: '(not set)',
+      utm_content: '',
+      utm_term: ''
+    };
+    try {
+      var savedUtm = (typeof window.bzGetUtm === 'function')
+        ? window.bzGetUtm()
+        : JSON.parse(window.sessionStorage.getItem('bz_utm_v1') || 'null');
+      if (savedUtm) {
+        utm.utm_source = savedUtm.utm_source || utm.utm_source;
+        utm.utm_medium = savedUtm.utm_medium || utm.utm_medium;
+        utm.utm_campaign = savedUtm.utm_campaign || utm.utm_campaign;
+        utm.utm_content = savedUtm.utm_content || '';
+        utm.utm_term = savedUtm.utm_term || '';
+      }
+    } catch (err) { /* 저장된 유입 정보가 없어도 전송은 그대로 진행합니다 */ }
+    payload.utm_source = utm.utm_source;
+    payload.utm_medium = utm.utm_medium;
+    payload.utm_campaign = utm.utm_campaign;
+    if (utm.utm_content) payload.utm_content = utm.utm_content;
+    if (utm.utm_term) payload.utm_term = utm.utm_term;
 
     // FormSubmit(AJAX)는 단순 요청(form-urlencoded)도 받습니다.
     // JSON 대신 폼 인코딩으로 보내면 CORS 사전요청(preflight)이 생기지 않아
@@ -449,6 +476,16 @@
       form.reset();
       serviceSelect.classList.add('is-placeholder');
       openModal();
+      if (typeof window.bzTrack === 'function') {
+        window.bzTrack('contact_form_submit', {
+          form_id: 'quoteForm',
+          service: serviceValue,
+          page_location: window.location.href,
+          utm_source: utm.utm_source,
+          utm_medium: utm.utm_medium,
+          utm_campaign: utm.utm_campaign
+        });
+      }
     }).catch(function () {
       modalTitle.textContent = T.modalFailTitle;
       modalDesc.textContent = T.modalFailDesc;
