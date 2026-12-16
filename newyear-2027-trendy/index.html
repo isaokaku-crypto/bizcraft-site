@@ -264,6 +264,14 @@ body[data-v="04"] .bless{
   opacity:.7;
   font-size:9.5px;letter-spacing:.24em;
 }
+.cover-foot::before{
+  content:"";
+  position:absolute;left:50%;top:50%;
+  width:200px;height:64px;
+  transform:translate(-50%,-50%);
+  background:radial-gradient(closest-side,var(--veil-a) 0%,rgba(0,0,0,0) 100%);
+  z-index:-1;pointer-events:none;
+}
 .cover-foot svg{animation:bob 2.6s ease-in-out infinite;}
 @keyframes bob{0%,100%{transform:translateY(0);opacity:.5;}50%{transform:translateY(4px);opacity:1;}}
 
