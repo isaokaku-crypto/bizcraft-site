@@ -450,9 +450,13 @@ section{transition:background .5s ease;}
   scrollbar-width:none;
 }
 .cards::-webkit-scrollbar{display:none;}
-.card{
+.cards > li{
   flex:0 0 116px;
   scroll-snap-align:start;
+}
+.card{
+  display:block;
+  width:100%;
   padding:0;
   border:0;background:none;
   text-align:left;
@@ -530,7 +534,7 @@ section{transition:background .5s ease;}
 .link-btn em{font-style:normal;color:var(--accent);font-weight:700;}
 
 footer{
-  padding:24px 26px calc(30px + env(safe-area-inset-bottom,0px));
+  padding:24px 26px calc(70px + env(safe-area-inset-bottom,0px));
   background:var(--paper2);
   text-align:center;
   border-top:1px solid var(--line);
