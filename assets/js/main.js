@@ -11,9 +11,9 @@
      - contactEmail : 대표 이메일
      --------------------------------------------------------- */
   var CONFIG = {
-    formEndpoint: 'https://formsubmit.co/ajax/isao.kaku@gmail.com',
+    formEndpoint: 'https://formsubmit.co/ajax/bizcraft.studio.kr@gmail.com',
     kakaoOpenChatUrl: '',
-    contactEmail: 'isao.kaku@gmail.com'
+    contactEmail: 'bizcraft.studio.kr@gmail.com'
   };
 
   var d = document;

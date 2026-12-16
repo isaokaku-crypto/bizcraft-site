@@ -24,9 +24,9 @@ bizcraft-site/
 
 ```js
 var CONFIG = {
-  formEndpoint: 'https://formsubmit.co/ajax/isao.kaku@gmail.com',
+  formEndpoint: 'https://formsubmit.co/ajax/bizcraft.studio.kr@gmail.com',
   kakaoOpenChatUrl: '',
-  contactEmail: 'isao.kaku@gmail.com'
+  contactEmail: 'bizcraft.studio.kr@gmail.com'
 };
 ```
 
@@ -36,8 +36,8 @@ var CONFIG = {
   폼 인코딩은 단순 요청이라 사전요청이 막히는 환경에서도 접수됩니다. (2026-12-14 변경, 같은 날 엔드포인트에 동일 필드로 POST하여 `success:true` 확인)
 - 전송 필드(한글 라벨 그대로 메일 표에 표시): `이름, 회사·소속, 연락처, 희망 서비스, 예산대, 요청사항, 접수 페이지`
   + `_subject`(제목), `_template: table`, `_captcha: false`, 연락처가 이메일이면 `_replyto`(바로 답장 가능).
-- **FormSubmit 최초 1회 활성화 필요**: 첫 전송 때 `isao.kaku@gmail.com`으로 활성화 메일이 오고, 링크를 눌러야 이후 문의가 실제로 도착합니다.
-- 푸터에 대표 메일 한 줄(`isao.kaku@gmail.com`)을 넣었습니다. 개인 이름·전화번호는 넣지 않았습니다.
+- **FormSubmit 최초 1회 활성화 필요**: 첫 전송 때 `bizcraft.studio.kr@gmail.com`으로 활성화 메일이 오고, 링크를 눌러야 이후 문의가 실제로 도착합니다.
+- 푸터에 대표 메일 한 줄(`bizcraft.studio.kr@gmail.com`)을 넣었습니다. 개인 이름·전화번호는 넣지 않았습니다.
 
 2. **가격** — `index.html`·`jp/index.html`의 `svc-price` 부분. 48개 항목 중 44개는 정찰가, 4개 항목은 `1차 진단 후 견적`(또는 월 단위 협의)으로 표기되어 있습니다.
    (2026-12-14 추가: `데이터·리서치` 탭 3종 — 공개 웹 데이터 수집·엑셀 정제(18), 출처 검증형 시장조사·경쟁사 비교 리포트(19), 구글폼·스프레드시트 신청서·설문 자동화(20))
