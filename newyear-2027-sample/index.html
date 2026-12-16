@@ -721,6 +721,24 @@ body.cover-warm .cover .cover-veil{
   border-top-right-radius:3px;
 }
 .cover-pick[aria-pressed="true"]{box-shadow:0 0 0 2px var(--red), 0 7px 16px rgba(60,45,28,.24);}
+/* 무드 5종 안내 배지 */
+.mood-link{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  margin:0 auto 20px;
+  padding:7px 14px 8px;
+  border:1px solid rgba(179,49,42,.42);
+  border-radius:999px;
+  background:rgba(255,252,246,.7);
+  font-size:10.5px;
+  letter-spacing:.12em;
+  color:#6b5a45;
+  text-decoration:none;
+  transition:transform .2s ease, border-color .25s ease, color .25s ease, background .25s ease;
+}
+.mood-link:hover{transform:translateY(-1px);border-color:var(--red);color:var(--red);background:#fffdf8;}
+.mood-link span{color:var(--red);}
 .cover-pick[aria-pressed="true"] .pick-no{background:var(--red);}
 .covers-now{
   margin:20px auto 0;
@@ -1006,6 +1024,7 @@ footer{
     <section class="covers" id="covers" aria-labelledby="coversTitle">
       <h2 class="sec-title soft-reveal" id="coversTitle">다른 표지 견본 10종 체험하기</h2>
       <p class="covers-lead soft-reveal">표지를 누르면 그 표지로 오프닝이 다시 재생됩니다. 마음에 드는 표지의 번호를 알려주시면 그 표지로 제작해 드립니다.</p>
+      <a class="mood-link soft-reveal" href="../newyear-2027-trendy/">트렌디 · 감성 5종 보기 <span aria-hidden="true">→</span></a>
 
       <div class="cover-grid soft-reveal" id="coverGrid" role="group" aria-label="표지 10종 견본 선택">
         <button class="cover-pick" type="button" data-cover="01" aria-pressed="false" aria-label="표지 01번 수묵 소나무">
@@ -1055,6 +1074,7 @@ footer{
         <li><span>기업 올인원 세트 (웹카드 + 이미지 3종 + 영문·일문 1종 추가)</span><b>50,000<small>원</small></b></li>
       </ul>
       <p class="pn-note">표지 10종은 위에서 직접 눌러 보실 수 있습니다. 견적 문의 시 표지 번호(01~10)와 구성을 알려주세요.</p>
+      <p class="pn-note" style="margin-top:10px">다른 분위기를 원하시면 <a href="../newyear-2027-trendy/" style="color:#6b5a45;border-bottom:1px solid rgba(120,102,76,.45);text-decoration:none">트렌디 · 감성 5종</a>도 함께 보실 수 있습니다.</p>
       <a class="btn primary btn-block soft-reveal" href="https://isaokaku-crypto.github.io/bizcraft-site/#contact" target="_blank" rel="noopener noreferrer">
         <span>이 구성으로 견적 문의</span>
         <small>무료 1차 진단 · 비즈크래프트</small>

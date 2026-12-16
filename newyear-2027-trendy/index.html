@@ -1,0 +1,1186 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2027 정미년 새해 인사 · 트렌디 · 감성 5종 · 비즈크래프트</title>
+<meta name="description" content="2027 정미년, 마음을 담아 보내는 움직이는 모바일 웹 연하장. 무드가 다른 5종 시안과 친구·동기 / 선배·동료 말투를 한 번에 바꿔 보세요. 비즈크래프트.">
+<meta name="theme-color" content="#fdf7ee">
+<meta property="og:type" content="website">
+<meta property="og:title" content="2027 정미년 새해 인사 · 트렌디 · 감성 5종 · 비즈크래프트">
+<meta property="og:description" content="파스텔 클레이부터 Y2K 네온까지, 무드가 다른 5종 시안. 말투와 받는 사람 이름을 바꿔 카톡으로 그대로 보내는 움직이는 웹 연하장.">
+<meta property="og:url" content="https://isaokaku-crypto.github.io/bizcraft-site/newyear-2027-trendy/">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="비즈크래프트 BizCraft">
+<meta property="og:image" content="https://isaokaku-crypto.github.io/bizcraft-site/newyear-2027-trendy/covers/01.png">
+<meta property="og:image:secure_url" content="https://isaokaku-crypto.github.io/bizcraft-site/newyear-2027-trendy/covers/01.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="880">
+<meta property="og:image:height" content="1564">
+<meta property="og:image:alt" content="크림색 파스텔 배경 위의 귀여운 클레이 아기 양과 작은 금빛 별">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="2027 정미년 새해 인사 · 트렌디 · 감성 5종">
+<meta name="twitter:description" content="무드가 다른 5종 시안과 말투 전환. 움직이는 모바일 웹 연하장 견본 · 비즈크래프트.">
+<meta name="twitter:image" content="https://isaokaku-crypto.github.io/bizcraft-site/newyear-2027-trendy/covers/01.png">
+<link rel="canonical" href="https://isaokaku-crypto.github.io/bizcraft-site/newyear-2027-trendy/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23fdf7ee'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23e0805a'/%3E%3C/svg%3E">
+<link rel="preload" as="image" href="covers/01.webp" fetchpriority="high">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@200;300;400;500;700;800;900&family=Gowun+Batang:wght@400;700&family=Black+Han+Sans&display=swap" rel="stylesheet">
+<style>
+:root{
+  --frame-w:440px;
+  --ink:#3a2f26;
+  --ink2:#85705c;
+  --accent:#e0805a;
+  --paper:#fdf7ee;
+  --paper2:#fbeedd;
+  --line:rgba(58,47,38,.14);
+  --card:rgba(255,255,255,.6);
+  --veil-a:rgba(253,247,238,.92);
+  --veil-b:rgba(253,247,238,.55);
+  --veil-c:rgba(253,247,238,.14);
+  --tsh:0 2px 22px rgba(255,255,255,.6);
+  --font-bless:"Noto Sans KR",sans-serif;
+  --bless-weight:800;
+  --bless-ls:-.02em;
+  --bless-lh:1.4;
+  --bless-scale:1;
+  --font-year:"Noto Sans KR",sans-serif;
+  --year-weight:900;
+  --year-ls:-.045em;
+  --year-style:normal;
+}
+*,*::before,*::after{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;}
+body{
+  margin:0;
+  background:#14120f;
+  color:var(--ink);
+  font-family:"Noto Sans KR",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  word-break:keep-all;
+}
+a{color:inherit;}
+button{font:inherit;color:inherit;}
+img{max-width:100%;}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;}
+
+/* ================= frame ================= */
+.frame{
+  position:relative;
+  width:100%;
+  max-width:var(--frame-w);
+  margin:0 auto;
+  background:var(--paper);
+  overflow:hidden;
+  transition:background .5s ease;
+}
+
+/* ================= cover ================= */
+.cover{
+  position:relative;
+  height:100vh;
+  height:100svh;
+  min-height:620px;
+  max-height:940px;
+  overflow:hidden;
+  background:var(--paper);
+  display:flex;
+  flex-direction:column;
+  padding-top:calc(env(safe-area-inset-top,0px) + 16px);
+  isolation:isolate;
+}
+.art{
+  position:absolute;
+  inset:0;
+  z-index:0;
+  background-position:50% 50%;
+  background-size:cover;
+  background-repeat:no-repeat;
+  opacity:0;
+  transition:opacity .9s ease;
+  transform:scale(1.02);
+  will-change:opacity,transform;
+}
+.art.on{opacity:1;animation:kb 28s ease-in-out infinite alternate;}
+@keyframes kb{
+  from{transform:scale(1.02);}
+  to{transform:scale(1.09);}
+}
+.veil{
+  position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(180deg,
+    var(--veil-a) 0%,
+    var(--veil-b) 26%,
+    var(--veil-c) 48%,
+    rgba(0,0,0,0) 68%);
+}
+.veil::after{
+  content:"";
+  position:absolute;left:0;right:0;bottom:0;height:26%;
+  background:linear-gradient(180deg,transparent 0%,var(--paper) 96%);
+  opacity:.96;
+  transition:background .5s ease;
+}
+.grain{
+  position:absolute;inset:0;z-index:30;pointer-events:none;
+  opacity:.42;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.95' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='120' height='120' filter='url(%23n)' opacity='.13'/></svg>");
+  background-size:120px 120px;
+}
+
+/* top bar */
+.topbar{
+  position:relative;z-index:12;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 24px;
+  color:var(--cover-ink,var(--ink));
+  opacity:.82;
+}
+.brand{
+  font-size:10px;font-weight:700;letter-spacing:.34em;
+}
+.tag{
+  font-size:9.5px;font-weight:500;letter-spacing:.26em;
+  opacity:.8;
+}
+
+/* 5-scheme switcher */
+.switcher{
+  position:relative;z-index:12;
+  display:flex;gap:7px;justify-content:center;
+  padding:12px 16px 0;
+}
+.sw{
+  position:relative;
+  flex:0 0 auto;
+  width:46px;height:80px;
+  padding:0;border:0;
+  border-radius:10px;
+  overflow:hidden;
+  background:rgba(0,0,0,.12);
+  cursor:pointer;
+  box-shadow:0 0 0 1px rgba(255,255,255,.45),0 6px 16px rgba(0,0,0,.16);
+  transition:transform .25s ease,box-shadow .25s ease,opacity .25s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.sw img{display:block;width:100%;height:100%;object-fit:cover;}
+.sw em{
+  position:absolute;left:0;right:0;bottom:0;
+  font-style:normal;font-size:8.5px;letter-spacing:.06em;line-height:1.7;
+  background:rgba(20,18,15,.6);color:#fff;text-align:center;
+  transition:background .25s ease;
+}
+.sw:hover{transform:translateY(-2px);}
+.sw:active{transform:scale(.96);}
+.sw[aria-pressed="true"]{
+  box-shadow:0 0 0 2px var(--accent),0 8px 18px rgba(0,0,0,.26);
+  transform:translateY(-3px);
+}
+.sw[aria-pressed="true"] em{background:var(--accent);color:#fff;}
+
+/* cover text */
+.cover-inner{
+  position:relative;z-index:10;
+  flex:1 1 auto;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  text-align:center;
+  padding:6px 30px 26px;
+  color:var(--cover-ink,var(--ink));
+}
+.eyebrow{
+  margin:0 0 14px;
+  display:flex;align-items:center;gap:10px;
+  font-size:9.5px;font-weight:600;letter-spacing:.42em;text-indent:.42em;
+  opacity:.72;
+}
+.eyebrow i{display:block;width:22px;height:1px;background:currentColor;opacity:.55;}
+.year{
+  margin:0;
+  font-family:var(--font-year);
+  font-weight:var(--year-weight);
+  font-style:var(--year-style);
+  font-size:clamp(66px,20vw,92px);
+  line-height:.94;
+  letter-spacing:var(--year-ls);
+  text-shadow:var(--tsh);
+}
+body[data-v="02"] .year{
+  background:linear-gradient(115deg,#fff 4%,#ffd6f7 28%,#b9e6ff 52%,#ffffff 72%,#ffc9ee 96%);
+  -webkit-background-clip:text;background-clip:text;
+  color:transparent;
+  -webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 0 26px rgba(255,120,220,.55));
+}
+body[data-v="05"] .year{
+  background:linear-gradient(100deg,#f7fff9 0%,#ffe0bd 46%,#b8f0d6 100%);
+  -webkit-background-clip:text;background-clip:text;
+  color:transparent;
+  -webkit-text-fill-color:transparent;
+}
+.ganji{
+  margin:14px 0 0;
+  font-size:11px;font-weight:500;
+  letter-spacing:.36em;text-indent:.36em;
+  opacity:.86;
+  text-shadow:var(--tsh);
+}
+.rule{
+  display:block;
+  width:54px;height:1px;
+  margin:20px 0 20px;
+  background:currentColor;opacity:.34;
+}
+.bless{
+  margin:0;
+  font-family:var(--font-bless);
+  font-weight:var(--bless-weight);
+  font-size:calc(clamp(21px,5.9vw,27px) * var(--bless-scale));
+  line-height:var(--bless-lh);
+  letter-spacing:var(--bless-ls);
+  text-shadow:var(--tsh);
+  max-width:16.5em;
+}
+.bless span{display:block;}
+body[data-v="04"] .bless{transform:rotate(-1.2deg);}
+.cover-foot{
+  position:relative;z-index:10;
+  display:flex;align-items:center;justify-content:center;
+  gap:8px;
+  padding:0 0 calc(env(safe-area-inset-bottom,0px) + 18px);
+  color:var(--cover-ink,var(--ink));
+  opacity:.7;
+  font-size:9.5px;letter-spacing:.24em;
+}
+.cover-foot svg{animation:bob 2.6s ease-in-out infinite;}
+@keyframes bob{0%,100%{transform:translateY(0);opacity:.5;}50%{transform:translateY(4px);opacity:1;}}
+
+/* entrance */
+.rise{opacity:0;transform:translateY(14px);}
+body.boot .rise{animation:rise .95s cubic-bezier(.22,.7,.24,1) both;}
+body.boot .d1{animation-delay:.12s;}
+body.boot .d2{animation-delay:.24s;}
+body.boot .d3{animation-delay:.36s;}
+body.boot .d4{animation-delay:.5s;}
+body.boot .d5{animation-delay:.64s;}
+@keyframes rise{
+  from{opacity:0;transform:translateY(14px);filter:blur(5px);}
+  to{opacity:1;transform:none;filter:blur(0);}
+}
+.cover-inner.swap .year,
+.cover-inner.swap .bless,
+.cover-inner.swap .ganji{animation:pop .72s cubic-bezier(.22,.7,.24,1) both;}
+@keyframes pop{
+  from{opacity:0;transform:translateY(10px);filter:blur(4px);}
+  to{opacity:1;transform:none;filter:blur(0);}
+}
+
+/* ================= letter ================= */
+main{position:relative;z-index:8;}
+.letter{
+  position:relative;
+  margin-top:-30px;
+  padding:38px 26px 30px;
+  border-radius:28px 28px 0 0;
+  background:var(--paper);
+  box-shadow:0 -22px 40px rgba(0,0,0,.10);
+  transition:background .5s ease;
+}
+.to{
+  margin:0;
+  display:flex;align-items:baseline;gap:8px;
+  font-size:12px;letter-spacing:.18em;
+  color:var(--ink2);
+}
+.to b{
+  font-size:10px;font-weight:800;letter-spacing:.26em;
+  color:var(--accent);
+}
+.to span{font-weight:600;letter-spacing:.06em;color:var(--ink);}
+.greeting{
+  margin:18px 0 0;
+  font-size:15.5px;
+  line-height:1.95;
+  font-weight:400;
+  letter-spacing:.005em;
+  color:var(--ink);
+  transition:font-size .3s ease,line-height .3s ease;
+}
+.letter.large .greeting{font-size:19px;line-height:1.85;}
+.sign{
+  margin:26px 0 0;
+  display:flex;align-items:center;gap:10px;
+}
+.sign .mark{
+  display:grid;place-items:center;
+  width:30px;height:30px;border-radius:50%;
+  background:var(--accent);color:#fff;
+  font-size:13px;line-height:1;
+}
+.sign-name{
+  font-size:13.5px;font-weight:700;letter-spacing:.04em;color:var(--ink);
+}
+.sign-name em{
+  display:block;font-style:normal;font-size:10.5px;font-weight:400;
+  letter-spacing:.16em;color:var(--ink2);margin-top:3px;
+}
+.date-line{
+  margin:22px 0 0;
+  font-size:10.5px;letter-spacing:.22em;color:var(--ink2);opacity:.9;
+}
+
+/* controls */
+.controls{
+  margin:26px 0 0;
+  border:1px solid var(--line);
+  border-radius:18px;
+  background:var(--card);
+  padding:6px 14px;
+  -webkit-backdrop-filter:blur(6px);
+  backdrop-filter:blur(6px);
+}
+.ctl{
+  display:flex;align-items:center;gap:12px;
+  padding:11px 0;
+}
+.ctl + .ctl{border-top:1px dashed var(--line);}
+.ctl-label{
+  flex:0 0 62px;
+  font-size:11px;font-weight:600;letter-spacing:.1em;
+  color:var(--ink2);
+}
+.ctl input{
+  flex:1 1 auto;min-width:0;
+  background:transparent;border:0;border-bottom:1px solid var(--line);
+  padding:5px 2px 7px;
+  font:inherit;font-size:14px;color:var(--ink);
+  letter-spacing:.02em;
+}
+.ctl input::placeholder{color:var(--ink2);opacity:.6;}
+.ctl input:focus{outline:none;border-color:var(--accent);}
+.seg{display:flex;gap:6px;flex:1 1 auto;}
+.seg button{
+  flex:1 1 0;
+  padding:8px 4px;
+  border-radius:999px;
+  border:1px solid var(--line);
+  background:transparent;
+  font-size:12.5px;letter-spacing:.01em;
+  color:var(--ink);
+  cursor:pointer;
+  transition:background .22s ease,color .22s ease,border-color .22s ease,transform .2s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.seg button:hover{transform:translateY(-1px);}
+.seg button[aria-pressed="true"]{
+  background:var(--ink);border-color:var(--ink);color:var(--paper);
+}
+.big-row{
+  display:flex;align-items:center;gap:10px;
+  padding:12px 0 4px;
+}
+.chip{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:8px 14px;
+  border-radius:999px;border:1px solid var(--line);
+  background:transparent;color:var(--ink);
+  font-size:12px;letter-spacing:.03em;cursor:pointer;
+  transition:background .22s ease,border-color .22s ease,transform .2s ease;
+}
+.chip:hover{transform:translateY(-1px);}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink);}
+.chip .ga{font-size:14px;font-weight:700;line-height:1;}
+.chip-note{margin-left:auto;font-size:10.5px;color:var(--ink2);letter-spacing:.02em;}
+
+.share-row{
+  display:grid;grid-template-columns:1fr auto;gap:8px;
+  margin:16px 0 0;
+}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  min-height:50px;padding:13px 16px;
+  border-radius:14px;border:1px solid var(--line);
+  background:transparent;color:var(--ink);
+  font-size:13.5px;font-weight:500;letter-spacing:.01em;
+  text-decoration:none;cursor:pointer;
+  transition:transform .2s ease,background .22s ease,box-shadow .22s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.btn:hover{transform:translateY(-1px);}
+.btn:active{transform:scale(.985);}
+.btn.primary{
+  background:var(--ink);color:var(--paper);border-color:var(--ink);
+  font-weight:700;
+  box-shadow:0 10px 22px rgba(0,0,0,.18);
+}
+.btn svg{flex:0 0 auto;opacity:.9;}
+.note{
+  margin:16px 0 0;
+  font-size:10.5px;line-height:1.9;color:var(--ink2);
+}
+
+/* ================= schemes ================= */
+section{transition:background .5s ease;}
+.schemes{padding:34px 0 30px;background:var(--paper2);}
+.sec-head{padding:0 26px;text-align:left;}
+.sec-kicker{
+  margin:0 0 8px;
+  font-size:9.5px;font-weight:700;letter-spacing:.3em;color:var(--accent);
+}
+.sec-title{
+  margin:0;
+  font-size:19px;font-weight:800;letter-spacing:-.02em;color:var(--ink);
+}
+.sec-lead{
+  margin:10px 0 0;
+  font-size:12px;line-height:1.8;color:var(--ink2);
+}
+.cards{
+  display:flex;gap:10px;
+  overflow-x:auto;
+  scroll-snap-type:x mandatory;
+  padding:18px 26px 6px;
+  margin:0;
+  list-style:none;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:none;
+}
+.cards::-webkit-scrollbar{display:none;}
+.card{
+  flex:0 0 116px;
+  scroll-snap-align:start;
+  padding:0;
+  border:0;background:none;
+  text-align:left;
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+.card-img{
+  display:block;
+  position:relative;
+  border-radius:12px;
+  overflow:hidden;
+  aspect-ratio:116/206;
+  box-shadow:0 6px 16px rgba(0,0,0,.14),0 0 0 1px rgba(0,0,0,.05);
+  transition:transform .25s ease,box-shadow .25s ease;
+}
+.card-img img{display:block;width:100%;height:100%;object-fit:cover;}
+.card-img b{
+  position:absolute;left:7px;top:7px;
+  min-width:20px;padding:2px 5px;
+  border-radius:6px;
+  background:rgba(20,18,15,.55);color:#fff;
+  font-size:9.5px;font-weight:700;letter-spacing:.06em;text-align:center;
+}
+.card:hover .card-img{transform:translateY(-3px);box-shadow:0 12px 22px rgba(0,0,0,.2),0 0 0 1px rgba(0,0,0,.05);}
+.card[aria-pressed="true"] .card-img{box-shadow:0 0 0 2px var(--accent),0 10px 20px rgba(0,0,0,.18);}
+.card[aria-pressed="true"] .card-img b{background:var(--accent);}
+.card-name{
+  display:block;margin-top:9px;
+  font-size:11.5px;font-weight:700;letter-spacing:-.01em;color:var(--ink);
+}
+.card-desc{
+  display:block;margin-top:2px;
+  font-size:10px;line-height:1.5;color:var(--ink2);
+}
+.swipe-hint{
+  margin:10px 26px 0;
+  font-size:10px;letter-spacing:.04em;color:var(--ink2);opacity:.8;
+}
+
+/* ================= season ================= */
+.season{padding:32px 26px 34px;background:var(--paper);}
+.price-list{
+  margin:18px 0 0;padding:0;list-style:none;
+  border-top:1px solid var(--line);
+}
+.price-list li{
+  display:flex;align-items:flex-start;justify-content:space-between;gap:12px;
+  padding:13px 0;
+  border-bottom:1px solid var(--line);
+  font-size:12px;line-height:1.6;color:var(--ink);
+}
+.price-list li b{flex:0 0 auto;font-size:13.5px;font-weight:800;white-space:nowrap;}
+.price-list li b small{font-size:10px;font-weight:400;color:var(--ink2);margin-left:1px;}
+.price-note{margin:14px 0 0;font-size:10.5px;line-height:1.8;color:var(--ink2);}
+.cta-block{
+  display:flex;flex-direction:column;gap:8px;
+  margin:20px 0 0;
+}
+
+/* ================= links ================= */
+.links{padding:0 26px 34px;background:var(--paper);}
+.link-btn{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:15px 16px;
+  border:1px solid var(--line);
+  border-radius:14px;
+  background:var(--card);
+  text-decoration:none;
+  font-size:13px;font-weight:600;color:var(--ink);
+  transition:transform .2s ease,background .22s ease;
+}
+.link-btn + .link-btn{margin-top:8px;}
+.link-btn:hover{transform:translateY(-1px);}
+.link-btn span{opacity:.8;font-weight:400;}
+.link-btn em{font-style:normal;color:var(--accent);font-weight:700;}
+
+footer{
+  padding:24px 26px calc(30px + env(safe-area-inset-bottom,0px));
+  background:var(--paper2);
+  text-align:center;
+  border-top:1px solid var(--line);
+}
+footer p{margin:0;font-size:10px;line-height:1.9;color:var(--ink2);}
+footer .foot-brand{
+  margin-top:10px;font-size:8.5px;letter-spacing:.4em;opacity:.6;
+}
+
+/* ================= BGM / toast ================= */
+.bgm{
+  position:fixed;
+  right:max(18px, calc(50vw - var(--frame-w)/2 + 18px));
+  bottom:calc(20px + env(safe-area-inset-bottom,0px));
+  z-index:60;
+  width:46px;height:46px;
+  border-radius:50%;
+  border:1px solid var(--line);
+  background:var(--paper);
+  box-shadow:0 8px 22px rgba(0,0,0,.2);
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;padding:0;color:var(--ink);
+  transition:transform .2s ease,box-shadow .2s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.bgm:hover{transform:translateY(-2px);}
+.bgm:active{transform:scale(.95);}
+.bgm .bars{display:flex;align-items:flex-end;gap:2.5px;height:15px;}
+.bgm .bars i{
+  display:block;width:2.5px;height:7px;border-radius:2px;
+  background:var(--accent);
+  transform-origin:bottom;transform:scaleY(.4);
+  transition:transform .3s ease;
+}
+.bgm.is-playing .bars i{animation:eq 1.1s ease-in-out infinite;}
+.bgm.is-playing .bars i:nth-child(2){animation-delay:.16s;}
+.bgm.is-playing .bars i:nth-child(3){animation-delay:.32s;}
+.bgm.is-playing .bars i:nth-child(4){animation-delay:.48s;}
+@keyframes eq{0%,100%{transform:scaleY(.35);}50%{transform:scaleY(1);}}
+.bgm .slash{
+  position:absolute;width:24px;height:1.5px;border-radius:2px;
+  background:var(--ink);transform:rotate(-38deg);opacity:0;
+  transition:opacity .25s ease;
+}
+.bgm:not(.is-playing) .slash{opacity:.5;}
+
+.toast{
+  position:fixed;
+  left:50%;bottom:calc(78px + env(safe-area-inset-bottom,0px));
+  transform:translate(-50%,12px);
+  z-index:80;
+  padding:10px 18px;
+  border-radius:999px;
+  background:rgba(20,18,15,.9);
+  color:#fff;
+  font-size:12px;letter-spacing:.02em;
+  opacity:0;pointer-events:none;
+  transition:opacity .3s ease,transform .3s ease;
+}
+.toast.show{opacity:1;transform:translate(-50%,0);}
+
+/* ================= scheme themes ================= */
+/* 01 · 파스텔 클레이 */
+body[data-v="01"]{
+  --ink:#3a2f26;--ink2:#8a745e;--accent:#e0805a;
+  --paper:#fdf7ee;--paper2:#faeede;--line:rgba(58,47,38,.15);
+  --card:rgba(255,255,255,.62);
+  --veil-a:rgba(253,247,238,.9);--veil-b:rgba(253,247,238,.5);--veil-c:rgba(253,247,238,.1);
+  --cover-ink:#3a2f26;
+  --tsh:0 2px 26px rgba(255,251,244,.9),0 0 10px rgba(255,251,244,.7);
+  --font-bless:"Noto Sans KR",sans-serif;--bless-weight:800;--bless-ls:-.025em;--bless-scale:1;
+  --font-year:"Noto Sans KR",sans-serif;--year-weight:900;--year-ls:-.05em;
+}
+/* 02 · Y2K 네온 */
+body[data-v="02"]{
+  --ink:#f4eeff;--ink2:#a99ecd;--accent:#ff6fd8;
+  --paper:#0d0a20;--paper2:#14102c;--line:rgba(255,255,255,.14);
+  --card:rgba(255,255,255,.06);
+  --veil-a:rgba(11,7,32,.86);--veil-b:rgba(11,7,32,.5);--veil-c:rgba(11,7,32,.1);
+  --cover-ink:#f7f2ff;
+  --tsh:0 2px 30px rgba(8,4,28,.85),0 0 14px rgba(80,40,160,.6);
+  --font-bless:"Black Han Sans",sans-serif;--bless-weight:400;--bless-ls:.01em;--bless-lh:1.34;--bless-scale:.9;
+  --font-year:"Noto Sans KR",sans-serif;--year-weight:900;--year-ls:-.04em;
+}
+body[data-v="02"] .grain{mix-blend-mode:screen;opacity:.3;}
+body[data-v="02"] .to b,
+body[data-v="02"] .sec-kicker{color:var(--accent);}
+/* 03 · 필름 햇살 */
+body[data-v="03"]{
+  --ink:#3b2f23;--ink2:#8a7862;--accent:#a9783f;
+  --paper:#f8f1e6;--paper2:#f2e8d8;--line:rgba(59,47,35,.16);
+  --card:rgba(255,255,255,.55);
+  --veil-a:rgba(250,244,234,.92);--veil-b:rgba(250,244,234,.52);--veil-c:rgba(250,244,234,.1);
+  --cover-ink:#3b2f23;
+  --tsh:0 2px 26px rgba(255,252,246,.95),0 0 10px rgba(255,252,246,.75);
+  --font-bless:"Gowun Batang",serif;--bless-weight:700;--bless-ls:.02em;--bless-lh:1.5;--bless-scale:.98;
+  --font-year:"Gowun Batang",serif;--year-weight:400;--year-ls:.02em;
+}
+/* 04 · 스티커 파티 */
+body[data-v="04"]{
+  --ink:#4a3320;--ink2:#94735a;--accent:#ef6a4c;
+  --paper:#fff9e6;--paper2:#fdf2cf;--line:rgba(74,51,32,.16);
+  --card:rgba(255,255,255,.6);
+  --veil-a:rgba(255,249,230,.93);--veil-b:rgba(255,249,230,.5);--veil-c:rgba(255,249,230,.1);
+  --cover-ink:#4a3320;
+  --tsh:0 2px 26px rgba(255,251,236,.95),0 0 12px rgba(255,251,236,.8);
+  --font-bless:"Black Han Sans",sans-serif;--bless-weight:400;--bless-ls:.005em;--bless-lh:1.36;--bless-scale:.92;
+  --font-year:"Noto Sans KR",sans-serif;--year-weight:900;--year-ls:-.05em;
+}
+/* 05 · 비비드 오로라 */
+body[data-v="05"]{
+  --ink:#eefaf3;--ink2:#9dbeb0;--accent:#ffb27a;
+  --paper:#06120e;--paper2:#0a1a15;--line:rgba(255,255,255,.14);
+  --card:rgba(255,255,255,.06);
+  --veil-a:rgba(4,16,12,.7);--veil-b:rgba(4,16,12,.38);--veil-c:rgba(4,16,12,.06);
+  --cover-ink:#f2fbf6;
+  --tsh:0 2px 30px rgba(2,12,9,.8),0 0 14px rgba(20,70,50,.5);
+  --font-bless:"Noto Sans KR",sans-serif;--bless-weight:300;--bless-ls:.06em;--bless-lh:1.5;--bless-scale:.98;
+  --font-year:"Noto Sans KR",sans-serif;--year-weight:200;--year-ls:.02em;
+}
+body[data-v="05"] .grain{mix-blend-mode:screen;opacity:.26;}
+body[data-v="05"] .to b,
+body[data-v="05"] .sec-kicker{color:var(--accent);}
+
+/* ================= desktop ================= */
+@media (min-width:760px){
+  body{
+    background:
+      radial-gradient(900px 620px at 50% -8%,#3a3733 0%,#1d1b18 58%,#141210 100%);
+    padding:36px 0 48px;
+  }
+  .frame{
+    border-radius:26px;
+    box-shadow:0 40px 90px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.07);
+  }
+  .cover{height:min(860px,84vh);min-height:660px;}
+  .bgm{position:absolute;right:20px;bottom:auto;top:calc(20px + env(safe-area-inset-top,0px));width:38px;height:38px;background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.25);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);}
+  .bgm .bars i{background:#fff;}
+  .bgm .slash{background:#fff;}
+  .toast{position:absolute;}
+}
+@media (max-width:759px){
+  .bgm{background:var(--paper);}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation-duration:.001ms !important;
+    animation-delay:0ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.001ms !important;
+  }
+  .art{opacity:1;transform:none;}
+  .rise{opacity:1;transform:none;}
+}
+</style>
+</head>
+<body data-v="01" class="boot">
+
+<div class="frame">
+
+  <header class="cover" id="cover">
+    <div class="art" id="artA" style="background-image:url('covers/01.webp')"></div>
+    <div class="art on" id="artB" style="background-image:url('covers/01.webp')"></div>
+    <div class="veil" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+
+    <div class="topbar rise d1">
+      <span class="brand">BIZCRAFT</span>
+      <span class="tag">2027 NEW YEAR</span>
+    </div>
+
+    <nav class="switcher rise d2" id="switcher" aria-label="시안 5종 선택">
+      <button class="sw" type="button" data-v="01" aria-pressed="true" aria-label="시안 01 파스텔 클레이">
+        <img src="covers/thumb-01.webp" alt="" width="176" height="313"><em>01</em>
+      </button>
+      <button class="sw" type="button" data-v="02" aria-pressed="false" aria-label="시안 02 Y2K 네온">
+        <img src="covers/thumb-02.webp" alt="" width="176" height="313"><em>02</em>
+      </button>
+      <button class="sw" type="button" data-v="03" aria-pressed="false" aria-label="시안 03 필름 햇살">
+        <img src="covers/thumb-03.webp" alt="" width="176" height="313"><em>03</em>
+      </button>
+      <button class="sw" type="button" data-v="04" aria-pressed="false" aria-label="시안 04 스티커 파티">
+        <img src="covers/thumb-04.webp" alt="" width="176" height="313"><em>04</em>
+      </button>
+      <button class="sw" type="button" data-v="05" aria-pressed="false" aria-label="시안 05 비비드 오로라">
+        <img src="covers/thumb-05.webp" alt="" width="176" height="313"><em>05</em>
+      </button>
+    </nav>
+
+    <div class="cover-inner" id="coverInner">
+      <p class="eyebrow rise d3"><i></i>NEW YEAR GREETING<i></i></p>
+      <h1 class="year rise d3">2027</h1>
+      <p class="ganji rise d4" id="ganji">정미년 · 丁未年</p>
+      <span class="rule rise d4" aria-hidden="true"></span>
+      <p class="bless rise d5" id="bless"><span>2027년,</span><span>하고 싶은 거 다 하는 한 해</span></p>
+    </div>
+
+    <a class="cover-foot rise d5" href="#letter">
+      <span>인사말 보기</span>
+      <svg width="14" height="16" viewBox="0 0 14 16" fill="none" aria-hidden="true">
+        <path d="M7 2v11" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+        <path d="M2.6 8.8 7 13.2l4.4-4.4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </a>
+  </header>
+
+  <main>
+    <section class="letter" id="letter">
+      <p class="to"><b>TO.</b><span id="toName">친구에게</span></p>
+      <p class="greeting" id="greeting">작년엔 고생 많았어. 2027년엔 웃는 일만 가득하고, 가고 싶은 데 가고 사고 싶은 거 사는 한 해 되자. 올해도 자주 보자!</p>
+
+      <div class="sign">
+        <span class="mark" aria-hidden="true">✦</span>
+        <span class="sign-name">비즈크래프트<em>마음을 담아 올림</em></span>
+      </div>
+      <p class="date-line">2027. 01. 01 · 정미년 새해</p>
+
+      <div class="controls">
+        <div class="ctl">
+          <label class="ctl-label" for="nameInput">받는 사람</label>
+          <input id="nameInput" type="text" maxlength="12" placeholder="이름을 적으면 그대로 들어갑니다" autocomplete="off">
+        </div>
+        <div class="ctl">
+          <span class="ctl-label" id="toneLabel">말투</span>
+          <div class="seg" role="group" aria-labelledby="toneLabel">
+            <button type="button" data-tone="friend" aria-pressed="true">친구·동기</button>
+            <button type="button" data-tone="polite" aria-pressed="false">선배·동료</button>
+          </div>
+        </div>
+        <div class="big-row">
+          <button class="chip" id="bigText" type="button" aria-pressed="false">
+            <span class="ga" aria-hidden="true">가</span><span id="bigLabel">큰 글씨</span>
+          </button>
+          <span class="chip-note">보내는 분·회사명도 맞춰 드립니다</span>
+        </div>
+      </div>
+
+      <div class="share-row">
+        <button class="btn primary" id="shareBtn" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 15V4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M7.5 8.5 12 4l4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M5 14v4.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          카톡·SNS로 보내기
+        </button>
+        <button class="btn" id="copyBtn" type="button">링크 복사</button>
+      </div>
+      <p class="note">위에서 시안과 말투를 고르고 이름을 적은 뒤, 링크를 그대로 보내면 받는 분 화면에 똑같이 열립니다.</p>
+    </section>
+
+    <section class="schemes" id="schemes">
+      <div class="sec-head">
+        <p class="sec-kicker">MOOD 5</p>
+        <h2 class="sec-title">무드가 다른 5종, 눌러서 바로 비교</h2>
+        <p class="sec-lead">배경·서체·문구가 세트로 바뀝니다. 마음에 드는 번호를 알려주시면 그 시안으로 제작해 드립니다.</p>
+      </div>
+      <ul class="cards" id="cards" aria-label="시안 5종">
+        <li>
+          <button class="card" type="button" data-v="01" aria-pressed="true">
+            <span class="card-img"><img src="covers/thumb-01.webp" alt="파스텔 클레이 아기 양 일러스트 시안" width="176" height="313" loading="lazy"><b>01</b></span>
+            <span class="card-name">파스텔 클레이</span>
+            <span class="card-desc">말랑한 아기 양과 금빛 별</span>
+          </button>
+        </li>
+        <li>
+          <button class="card" type="button" data-v="02" aria-pressed="false">
+            <span class="card-img"><img src="covers/thumb-02.webp" alt="Y2K 네온 레트로 시안" width="176" height="313" loading="lazy"><b>02</b></span>
+            <span class="card-name">Y2K 네온</span>
+            <span class="card-desc">크롬 별빛과 오로라</span>
+          </button>
+        </li>
+        <li>
+          <button class="card" type="button" data-v="03" aria-pressed="false">
+            <span class="card-img"><img src="covers/thumb-03.webp" alt="필름 햇살 미니멀 시안" width="176" height="313" loading="lazy"><b>03</b></span>
+            <span class="card-name">필름 햇살</span>
+            <span class="card-desc">창가의 오후, 필름 그레인</span>
+          </button>
+        </li>
+        <li>
+          <button class="card" type="button" data-v="04" aria-pressed="false">
+            <span class="card-img"><img src="covers/thumb-04.webp" alt="스티커 파티 복주머니 시안" width="176" height="313" loading="lazy"><b>04</b></span>
+            <span class="card-name">스티커 파티</span>
+            <span class="card-desc">복주머니·귤·네잎클로버</span>
+          </button>
+        </li>
+        <li>
+          <button class="card" type="button" data-v="05" aria-pressed="false">
+            <span class="card-img"><img src="covers/thumb-05.webp" alt="비비드 오로라 그라데이션 시안" width="176" height="313" loading="lazy"><b>05</b></span>
+            <span class="card-name">비비드 오로라</span>
+            <span class="card-desc">에메랄드·코랄·골드 웨이브</span>
+          </button>
+        </li>
+      </ul>
+      <p class="swipe-hint">옆으로 넘겨 보세요 · 누르면 위 표지가 바뀝니다</p>
+    </section>
+
+    <section class="season" id="season">
+      <div class="sec-head">
+        <p class="sec-kicker">SEASON OFFER</p>
+        <h2 class="sec-title">연말연시 시즌 한정 구성</h2>
+      </div>
+      <ul class="price-list">
+        <li><span>맞춤 이미지 연하장 (카톡용 1종)</span><b>10,000<small>원</small></b></li>
+        <li><span>움직이는 모바일 웹 연하장 (시안 5종 중 택1 · 오프닝 모션 · 40초 BGM · 큰글씨)</span><b>39,000<small>원</small></b></li>
+        <li><span>기업 올인원 세트 (웹카드 + 이미지 3종 + 영문·일문 1종 추가)</span><b>50,000<small>원</small></b></li>
+      </ul>
+      <p class="price-note">받는 분 이름·보내는 분·회사명·문구·배경음악을 원하시는 대로 바꿔 드립니다. 견적 문의 시 시안 번호(01~05)와 말투를 알려주세요.</p>
+      <div class="cta-block">
+        <a class="btn primary" href="https://isaokaku-crypto.github.io/bizcraft-site/#contact">
+          <span>이 시안으로 견적 문의</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="links">
+      <a class="link-btn" href="../newyear-2027-sample/">
+        <span>클래식 · 비즈니스 10종 보기 →</span><em>한지·수묵</em>
+      </a>
+      <a class="link-btn" href="https://isaokaku-crypto.github.io/bizcraft-site/">
+        <span>비즈크래프트 홈페이지</span><em>→</em>
+      </a>
+      <a class="link-btn" href="https://isaokaku-crypto.github.io/bizcraft-site/jp/">
+        <span>日本語ページ</span><em>→</em>
+      </a>
+    </section>
+  </main>
+
+  <footer>
+    <p>본 페이지는 <strong>비즈크래프트</strong>가 만든 디지털 연하장 견본입니다.<br>배경·서체·문구·음악을 받는 분에 맞추어 제작해 드립니다.</p>
+    <p class="foot-brand">BIZCRAFT · 2027</p>
+  </footer>
+
+  <button class="bgm" id="bgmBtn" type="button" aria-label="배경음악 켜기" aria-pressed="false" title="배경음악">
+    <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    <span class="slash" aria-hidden="true"></span>
+  </button>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div>
+
+<audio id="bgm" src="bgm.mp3" loop preload="none" playsinline></audio>
+
+<script>
+(function(){
+  "use strict";
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  var DATA = {
+    "01": {
+      name: "파스텔 클레이",
+      img: "covers/01.webp",
+      friend: {
+        cover: ["2027년,", "하고 싶은 거 다 하는 한 해"],
+        to: "친구에게",
+        body: "작년엔 고생 많았어. 2027년엔 웃는 일만 가득하고, 가고 싶은 데 가고 사고 싶은 거 사는 한 해 되자. 올해도 자주 보자!"
+      },
+      polite: {
+        cover: ["올해도 잘 부탁해요", "소소한 행복 가득한 한 해"],
+        to: "선배님께",
+        body: "지난 한 해 함께해 주셔서 고맙습니다. 2027년에는 하시는 일마다 술술 풀리고, 소소한 행복이 가득한 한 해가 되시길 바랍니다."
+      }
+    },
+    "02": {
+      name: "Y2K 네온",
+      img: "covers/02.webp",
+      friend: {
+        cover: ["2027,", "별이 쏟아지는 한 해"],
+        to: "친구에게",
+        body: "2026년도 잘 버텼다, 진짜. 2027년엔 네가 원하는 거 다 이뤄지는 해가 됐으면 좋겠어. 우리 올해도 신나게 가자!"
+      },
+      polite: {
+        cover: ["새해엔 반짝이는 일만", "가득하기를 빌어요"],
+        to: "선배님께",
+        body: "새해에도 좋은 일만 가득하시길 바랍니다. 반짝이는 순간이 자주 찾아오는 한 해가 되시길요."
+      }
+    },
+    "03": {
+      name: "필름 햇살",
+      img: "covers/03.webp",
+      friend: {
+        cover: ["햇살 같은 한 해", "보내길"],
+        to: "친구에게",
+        body: "새해엔 조금 느리게, 따뜻하게 살자. 창가에 햇살 들어오는 순간처럼 소소한 게 자주 찾아오는 한 해면 좋겠어."
+      },
+      polite: {
+        cover: ["따뜻한 한 해", "보내세요"],
+        to: "선배님께",
+        body: "2027년에는 따뜻한 순간이 자주 찾아오는 한 해가 되시길 바랍니다. 건강하게, 좋은 사람들과 오래 함께하시길요."
+      }
+    },
+    "04": {
+      name: "스티커 파티",
+      img: "covers/04.webp",
+      friend: {
+        cover: ["2027은", "대박 나는 한 해"],
+        to: "친구에게",
+        body: "올해는 진짜 대박 나자! 일도 돈도 사랑도 다 잘 되고, 우리 더 자주 웃자. 새해 복 많이 받아!"
+      },
+      polite: {
+        cover: ["올해는 복 많이 받으세요", "웃는 일만 가득하길"],
+        to: "선배님께",
+        body: "2027년 새해 복 많이 받으세요. 하시는 일마다 잘 풀리고, 웃는 일만 가득하기를 바랍니다."
+      }
+    },
+    "05": {
+      name: "비비드 오로라",
+      img: "covers/05.webp",
+      friend: {
+        cover: ["2027,", "이제 우리 시작이야"],
+        to: "친구에게",
+        body: "새해엔 하고 싶던 거 다 해보자. 시작하기에 늦은 때는 없으니까. 2027년은 네 차례야."
+      },
+      polite: {
+        cover: ["새해, 원하는 모든 일", "이루시길 바랍니다"],
+        to: "선배님께",
+        body: "2027년에는 계획하시는 일 모두 이뤄지고, 한 단계 더 성장하는 한 해가 되시길 바랍니다."
+      }
+    }
+  };
+
+  var body = document.body;
+  var artA = document.getElementById("artA");
+  var artB = document.getElementById("artB");
+  var coverInner = document.getElementById("coverInner");
+  var blessEl = document.getElementById("bless");
+  var toEl = document.getElementById("toName");
+  var greetEl = document.getElementById("greeting");
+  var nameInput = document.getElementById("nameInput");
+  var swBtns = document.querySelectorAll("#switcher .sw");
+  var cardBtns = document.querySelectorAll("#cards .card");
+  var toneBtns = document.querySelectorAll(".seg button");
+  var toastEl = document.getElementById("toast");
+  var metaTheme = document.querySelector('meta[name="theme-color"]');
+
+  var scheme = "01";
+  var tone = "friend";
+  var front = artB, back = artA;
+
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function(){ toastEl.classList.remove("show"); }, 2200);
+  }
+
+  function setArt(url){
+    if (front.style.backgroundImage && front.style.backgroundImage.indexOf(url) !== -1) return;
+    back.style.backgroundImage = 'url("' + url + '")';
+    back.classList.remove("on");
+    void back.offsetWidth;
+    back.classList.add("on");
+    front.classList.remove("on");
+    var t = front; front = back; back = t;
+  }
+
+  function markButtons(){
+    var i;
+    for (i = 0; i < swBtns.length; i++){
+      swBtns[i].setAttribute("aria-pressed", swBtns[i].getAttribute("data-v") === scheme ? "true" : "false");
+    }
+    for (i = 0; i < cardBtns.length; i++){
+      cardBtns[i].setAttribute("aria-pressed", cardBtns[i].getAttribute("data-v") === scheme ? "true" : "false");
+    }
+    for (i = 0; i < toneBtns.length; i++){
+      toneBtns[i].setAttribute("aria-pressed", toneBtns[i].getAttribute("data-tone") === tone ? "true" : "false");
+    }
+  }
+
+  function recipientText(d){
+    var n = (nameInput.value || "").trim();
+    if (!n) return tone === "friend" ? "친구에게" : "선배님께";
+    return tone === "friend" ? n + "에게" : n + "님께";
+  }
+
+  function paintText(){
+    var d = DATA[scheme];
+    var preset = d[tone];
+    var lines = preset.cover;
+    blessEl.innerHTML = "";
+    for (var i = 0; i < lines.length; i++){
+      var s = document.createElement("span");
+      s.textContent = lines[i];
+      blessEl.appendChild(s);
+    }
+    toEl.textContent = recipientText(d);
+    greetEl.textContent = preset.body;
+    document.title = "2027 정미년 새해 인사 · " + scheme + " " + d.name + " · 비즈크래프트";
+  }
+
+  function applyTheme(){
+    body.setAttribute("data-v", scheme);
+    var cs = getComputedStyle(body);
+    if (metaTheme) metaTheme.setAttribute("content", (cs.getPropertyValue("--paper") || "#fdf7ee").trim());
+  }
+
+  function syncUrl(){
+    try {
+      var u = new URL(window.location.href);
+      if (scheme !== "01") u.searchParams.set("v", scheme); else u.searchParams.delete("v");
+      window.history.replaceState(null, "", u.href);
+    } catch (e) { /* 주소가 그대로여도 페이지는 동작합니다 */ }
+  }
+
+  function replay(){
+    coverInner.classList.remove("swap");
+    void coverInner.offsetWidth;
+    coverInner.classList.add("swap");
+  }
+
+  function pick(v, opts){
+    opts = opts || {};
+    if (!DATA[v]) v = "01";
+    scheme = v;
+    setArt(DATA[v].img);
+    applyTheme();
+    paintText();
+    markButtons();
+    syncUrl();
+    if (!opts.quiet){
+      replay();
+      if (!opts.noToast) toast(scheme + " · " + DATA[v].name + " 시안으로 바꿨습니다");
+    }
+  }
+
+  function bind(list){
+    Array.prototype.forEach.call(list, function(btn){
+      btn.addEventListener("click", function(){
+        pick(btn.getAttribute("data-v"), { noToast: false });
+        var top = document.getElementById("cover").getBoundingClientRect().top + window.pageYOffset;
+        window.scrollTo({ top: top, behavior: reduce ? "auto" : "smooth" });
+      });
+    });
+  }
+  bind(swBtns);
+  bind(cardBtns);
+
+  Array.prototype.forEach.call(toneBtns, function(btn){
+    btn.addEventListener("click", function(){
+      tone = btn.getAttribute("data-tone");
+      paintText();
+      markButtons();
+      replay();
+      toast(tone === "friend" ? "친구·동기에게 쓰는 편한 말투" : "선배·동료에게 쓰는 부드러운 말투");
+    });
+  });
+
+  nameInput.addEventListener("input", function(){
+    toEl.textContent = recipientText(DATA[scheme]);
+  });
+
+  /* big text */
+  var letter = document.getElementById("letter");
+  var bigBtn = document.getElementById("bigText");
+  var bigLabel = document.getElementById("bigLabel");
+  bigBtn.addEventListener("click", function(){
+    var on = !letter.classList.contains("large");
+    letter.classList.toggle("large", on);
+    bigBtn.setAttribute("aria-pressed", on ? "true" : "false");
+    bigLabel.textContent = on ? "기본 글씨" : "큰 글씨";
+  });
+
+  /* share */
+  var shareUrl = function(){
+    var u = new URL(window.location.href);
+    if (scheme !== "01") u.searchParams.set("v", scheme); else u.searchParams.delete("v");
+    return u.toString();
+  };
+  document.getElementById("shareBtn").addEventListener("click", function(){
+    var url = shareUrl();
+    var title = "2027 정미년 새해 인사";
+    var text = "2027년에도 잘 부탁드립니다 — " + DATA[scheme].name + " 시안";
+    if (navigator.share){
+      navigator.share({ title: title, text: text, url: url }).catch(function(){});
+    } else {
+      copy(url, "링크를 복사했습니다. 카톡에 붙여 넣어 보내세요");
+    }
+  });
+  document.getElementById("copyBtn").addEventListener("click", function(){
+    copy(shareUrl(), "링크를 복사했습니다");
+  });
+  function copy(str, msg){
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(str).then(function(){ toast(msg); }, function(){ fallbackCopy(str, msg); });
+    } else {
+      fallbackCopy(str, msg);
+    }
+  }
+  function fallbackCopy(str, msg){
+    var ta = document.createElement("textarea");
+    ta.value = str;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); toast(msg); } catch (e) { toast("주소창의 링크를 복사해 주세요"); }
+    document.body.removeChild(ta);
+  }
+
+  /* BGM */
+  var audio = document.getElementById("bgm");
+  var bgmBtn = document.getElementById("bgmBtn");
+  audio.volume = 0.45;
+  function setPlaying(on){
+    bgmBtn.classList.toggle("is-playing", on);
+    bgmBtn.setAttribute("aria-pressed", on ? "true" : "false");
+    bgmBtn.setAttribute("aria-label", on ? "배경음악 끄기" : "배경음악 켜기");
+  }
+  bgmBtn.addEventListener("click", function(){
+    if (audio.paused){
+      audio.play().then(function(){ setPlaying(true); toast("배경음악을 켰습니다"); })
+        .catch(function(){ toast("음악을 재생할 수 없습니다"); });
+    } else {
+      audio.pause();
+      toast("배경음악을 껐습니다");
+    }
+  });
+  audio.addEventListener("play", function(){ setPlaying(true); });
+  audio.addEventListener("pause", function(){ setPlaying(false); });
+  audio.addEventListener("error", function(){ bgmBtn.style.display = "none"; });
+
+  /* scroll reveal */
+  var io = ("IntersectionObserver" in window) ? new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (e.isIntersecting){ e.target.style.opacity = "1"; e.target.style.transform = "none"; io.unobserve(e.target); }
+    });
+  }, { threshold: .1 }) : null;
+
+  /* init */
+  var qv = "";
+  try {
+    var m = /(?:^|[?&])v=(\d{1,2})/.exec(window.location.search);
+    if (m) qv = m[1].length === 1 ? "0" + m[1] : m[1];
+  } catch (e) { qv = ""; }
+  if (!DATA[qv]) qv = "01";
+
+  scheme = qv;
+  tone = "friend";
+  front = artB;
+  back = artA;
+  setArt(DATA[scheme].img);
+  applyTheme();
+  paintText();
+  markButtons();
+
+  window.addEventListener("load", function(){ body.classList.add("boot"); });
+  setTimeout(function(){ body.classList.add("boot"); }, 60);
+})();
+</script>
+</body>
+</html>
