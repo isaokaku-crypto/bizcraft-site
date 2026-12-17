@@ -5,13 +5,24 @@
   'use strict';
 
   /* ---------------------------------------------------------
-     설정: 실제 오픈 시 아래 세 값만 채우면 폼이 바로 동작합니다.
-     - formEndpoint : 폼 전송 엔드포인트(예: Formspree, 자체 API). 비우면 요약 복사 방식.
+     설정: 문의 폼은 Google Forms 공개 응답 URL로 전송합니다.
+     - formEndpoint : Google Forms formResponse URL
+     - formEntries  : 질문별 entry.<id> (구글 폼 공개 HTML의 FB_PUBLIC_LOAD_DATA_와 동일)
      - kakaoOpenChatUrl : 카카오톡 오픈채팅 링크
-     - contactEmail : 대표 이메일
+     - contactEmail : 대표 이메일(푸터·mailto 폴백 공통)
      --------------------------------------------------------- */
   var CONFIG = {
-    formEndpoint: 'https://formsubmit.co/ajax/bizcraft.studio.kr@gmail.com',
+    formEndpoint: 'https://docs.google.com/forms/d/e/1FAIpQLSfX-U4lVvw0Cuy8madol-9ueGDacX1cuMBxDNQjeg-Sut9IgQ/formResponse',
+    formEntries: {
+      name: 'entry.581362793',
+      org: 'entry.1057713463',
+      contact: 'entry.371438799',
+      service: 'entry.1712058881',
+      budget: 'entry.1499177779',
+      memo: 'entry.607620345',
+      page: 'entry.1410457319',
+      utm: 'entry.2064738080'
+    },
     kakaoOpenChatUrl: '',
     contactEmail: 'bizcraft.studio.kr@gmail.com'
   };
@@ -412,20 +423,11 @@
       return;
     }
 
-    var K = T.payloadKeys;
     var serviceValue = serviceSelect.value;
-    var payload = {};
-    payload[K.name] = $('#fName').value.trim();
-    payload[K.org] = $('#fOrg').value.trim() || T.dash;
-    payload[K.contact] = contact;
-    payload[K.service] = serviceValue;
-    payload[K.budget] = $('#fBudget').value || T.unset;
-    payload[K.memo] = $('#fMemo').value.trim() || T.dash;
-    payload[K.page] = location.href;
-    payload._subject = mailSubject;
-    payload._template = 'table';
-    payload._captcha = 'false';
-    if (EMAIL.test(contact)) payload._replyto = contact;
+    var nameValue = $('#fName').value.trim();
+    var orgValue = $('#fOrg').value.trim() || T.dash;
+    var budgetValue = $('#fBudget').value || T.unset;
+    var memoValue = $('#fMemo').value.trim() || T.dash;
 
     // GA4 유입(UTM) 값: 방문 시 sessionStorage에 보관해 둔 값을 숨은 필드로 함께 전송합니다.
     var utm = {
@@ -447,29 +449,34 @@
         utm.utm_term = savedUtm.utm_term || '';
       }
     } catch (err) { /* 저장된 유입 정보가 없어도 전송은 그대로 진행합니다 */ }
-    payload.utm_source = utm.utm_source;
-    payload.utm_medium = utm.utm_medium;
-    payload.utm_campaign = utm.utm_campaign;
-    if (utm.utm_content) payload.utm_content = utm.utm_content;
-    if (utm.utm_term) payload.utm_term = utm.utm_term;
 
-    // FormSubmit(AJAX)는 단순 요청(form-urlencoded)도 받습니다.
-    // JSON 대신 폼 인코딩으로 보내면 CORS 사전요청(preflight)이 생기지 않아
-    // 사전요청이 막히는 환경에서도 접수가 됩니다.
-    var body = new URLSearchParams();
-    Object.keys(payload).forEach(function (k) { body.append(k, payload[k]); });
+    var utmParts = [
+      'utm_source=' + utm.utm_source,
+      'utm_medium=' + utm.utm_medium,
+      'utm_campaign=' + utm.utm_campaign
+    ];
+    if (utm.utm_content) utmParts.push('utm_content=' + utm.utm_content);
+    if (utm.utm_term) utmParts.push('utm_term=' + utm.utm_term);
+
+    // Google Forms 공개 응답 URL로 각 질문의 entry.<id> 필드를 FormData에 담아 POST합니다.
+    // mode:'no-cors'라 응답은 opaque(읽을 수 없음)지만, 네트워크 오류 없이 fetch가 resolve되면
+    // 접수된 것으로 보고 성공 모달을 띄웁니다.
+    var E = CONFIG.formEntries;
+    var formData = new FormData();
+    formData.append(E.name, nameValue);
+    formData.append(E.org, orgValue);
+    formData.append(E.contact, contact);
+    formData.append(E.service, serviceValue);
+    formData.append(E.budget, budgetValue);
+    formData.append(E.memo, memoValue);
+    formData.append(E.page, location.href);
+    formData.append(E.utm, utmParts.join(' / '));
 
     fetch(CONFIG.formEndpoint, {
       method: 'POST',
-      headers: { 'Accept': 'application/json' },
-      body: body
-    }).then(function (res) {
-      if (!res.ok) throw new Error('bad status ' + res.status);
-      return res.json().catch(function () { return {}; });
-    }).then(function (data) {
-      if (data && (data.success === false || data.success === 'false')) {
-        throw new Error(data.message || 'rejected');
-      }
+      mode: 'no-cors',
+      body: formData
+    }).then(function () {
       modalTitle.textContent = T.modalOkTitle;
       modalDesc.textContent = T.modalOkDesc;
       modalNote.textContent = T.modalOkNote;

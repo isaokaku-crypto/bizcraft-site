@@ -20,24 +20,36 @@ bizcraft-site/
 
 ## 오픈 전에 바꿀 것 (3가지)
 
-1. **문의 접수 채널** — `assets/js/main.js` 맨 위 `CONFIG` (2026-12-14 연결 완료)
+1. **문의 접수 채널** — `assets/js/main.js` 맨 위 `CONFIG` (2026-12-17 Google Forms 연동)
 
 ```js
 var CONFIG = {
-  formEndpoint: 'https://formsubmit.co/ajax/bizcraft.studio.kr@gmail.com',
+  formEndpoint: 'https://docs.google.com/forms/d/e/1FAIpQLSfX-U4lVvw0Cuy8madol-9ueGDacX1cuMBxDNQjeg-Sut9IgQ/formResponse',
+  formEntries: {
+    name: 'entry.581362793',
+    org: 'entry.1057713463',
+    contact: 'entry.371438799',
+    service: 'entry.1712058881',
+    budget: 'entry.1499177779',
+    memo: 'entry.607620345',
+    page: 'entry.1410457319',
+    utm: 'entry.2064738080'
+  },
   kakaoOpenChatUrl: '',
   contactEmail: 'bizcraft.studio.kr@gmail.com'
 };
 ```
 
-- FormSubmit(무료, 가입 없음) AJAX 엔드포인트로 전송합니다. 성공 시 "문의가 접수되었습니다" 모달이 뜨고,
-  실패(네트워크·서비스 차단) 시 모달에 **메일로 보내기**(mailto) 버튼이 나타나 요약본이 그대로 메일로 전송됩니다.
-- 전송 본문은 `URLSearchParams`(form-urlencoded)로 보냅니다. JSON 본문은 CORS 사전요청(preflight)이 필요한데,
-  폼 인코딩은 단순 요청이라 사전요청이 막히는 환경에서도 접수됩니다. (2026-12-14 변경, 같은 날 엔드포인트에 동일 필드로 POST하여 `success:true` 확인)
-- 전송 필드(한글 라벨 그대로 메일 표에 표시): `이름, 회사·소속, 연락처, 희망 서비스, 예산대, 요청사항, 접수 페이지`
-  + `_subject`(제목), `_template: table`, `_captcha: false`, 연락처가 이메일이면 `_replyto`(바로 답장 가능).
-- **FormSubmit 최초 1회 활성화 필요**: 첫 전송 때 `bizcraft.studio.kr@gmail.com`으로 활성화 메일이 오고, 링크를 눌러야 이후 문의가 실제로 도착합니다.
-- 푸터에 대표 메일 한 줄(`bizcraft.studio.kr@gmail.com`)을 넣었습니다. 개인 이름·전화번호는 넣지 않았습니다.
+- 문의 폼은 `isao.kaku@gmail.com` 계정의 Google Forms **비즈크래프트 무료 1차 진단 문의**로 접수됩니다.
+  - 편집·응답 확인: https://docs.google.com/forms/d/1W1dBo-MejTwRc-Wr-NvCEkO893pLr9VYsTbybA32T4w/edit
+  - 응답자 링크: https://docs.google.com/forms/d/e/1FAIpQLSfX-U4lVvw0Cuy8madol-9ueGDacX1cuMBxDNQjeg-Sut9IgQ/viewform
+- 전송은 `fetch(formEndpoint, { method: 'POST', mode: 'no-cors', body: FormData })`로 각 질문의 `entry.<id>`에 값을 담아 보냅니다.
+  Google Forms는 `no-cors` POST에 opaque 응답을 주므로, 네트워크 오류 없이 `fetch`가 resolve되면 성공 모달("문의가 접수되었습니다")을 띄우고 `bzTrack('contact_form_submit', ...)`을 호출합니다.
+  실패(네트워크 오류) 시에는 모달에 **메일로 보내기**(mailto) 버튼이 나타납니다.
+- 폼 질문: `이름*(필수), 회사·소속, 연락처*(필수), 희망 서비스*(필수), 예산대, 요청사항(장문형), 접수 페이지, UTM (utm_source / utm_medium / utm_campaign)` — 한·일 페이지가 같은 폼·같은 entry ID를 씁니다.
+- UTM은 `utm_source=... / utm_medium=... / utm_campaign=...` 형식 한 칸으로 들어갑니다(`utm_content`, `utm_term`은 값이 있을 때만 덧붙음).
+- 질문을 바꾸면 폼 공개 HTML의 `FB_PUBLIC_LOAD_DATA_`에서 새 `entry.<id>`를 확인해 `formEntries`만 고치면 됩니다.
+- 푸터와 `#mailtoFallback`의 대표 메일 한 줄(`bizcraft.studio.kr@gmail.com`)은 그대로입니다. 개인 이름·전화번호는 넣지 않았습니다.
 
 2. **가격** — `index.html`·`jp/index.html`의 `svc-price` 부분. 48개 항목 중 44개는 정찰가, 4개 항목은 `1차 진단 후 견적`(또는 월 단위 협의)으로 표기되어 있습니다.
    (2026-12-14 추가: `데이터·리서치` 탭 3종 — 공개 웹 데이터 수집·엑셀 정제(18), 출처 검증형 시장조사·경쟁사 비교 리포트(19), 구글폼·스프레드시트 신청서·설문 자동화(20))
@@ -101,9 +113,7 @@ var CONFIG = {
 - 카테고리 필터(전체 48 / B2B·제안 6 / 글로벌·번역·커리어 9 / 웹·마케팅·자동화 19 / 데이터·리서치 7 / 문서·글쓰기 7), 서비스 카드 → 문의 폼 자동 선택
 - 언어 전환(KR ⇄ JP): `/index.html` 헤더·푸터의 `JP` → `/jp/`, `/jp/index.html`의 `KR` → `/`
 - 일본어 페이지: 데스크톱·모바일 렌더링, 폼 검증 문구(일본어), 카드→폼 서비스 자동 선택 확인
-- 두 페이지 폼 필드는 같은 엔드포인트로 가되, 라벨만 언어별로 다릅니다(한: `이름…`, 일: `お名前…`).
-- 2026-12-14 검증 메모: 이 작업 환경의 브라우저에서는 `formsubmit.co` 로 나가는 요청이 차단되어(Same-origin 밖 POST 불가)
-  브라우저 단에서 실제 접수 성공 화면까지는 확인하지 못했습니다. 엔드포인트 자체는 같은 날 `curl`로 사이트와 동일한 필드·JSON 본문을 보내
-  `{"success":"true"}` 와 `Access-Control-Allow-Origin: *` 를 확인했습니다. 실패 시 일본어/한국어 mailto 폴백 모달이 정상 동작합니다.
-- 폼 검증(이름·연락처·서비스·동의) 4종 오류 문구, FormSubmit 실제 접수(활성화 완료), 실패 시 mailto 폴백
+- 두 페이지 폼 필드는 같은 Google Forms 엔드포인트로 가되, 라벨만 언어별로 다릅니다(한: `이름…`, 일: `お名前…`).
+- 2026-12-17 Google Forms 연동 검증: GitHub Pages 라이브 사이트(`/#contact`)에서 테스트 문의를 1회 실제 제출해 성공 모달("문의가 접수되었습니다")을 확인하고, 같은 응답이 Google Forms 응답 목록에 들어온 것까지 확인했습니다. 실패 시 일본어/한국어 mailto 폴백 모달은 그대로 동작합니다.
+- 폼 검증(이름·연락처·서비스·동의) 4종 오류 문구, 실패 시 mailto 폴백
 - FAQ 아코디언, 모바일 메뉴, 스크롤 등장 애니메이션(모션 최소화 설정 대응)
