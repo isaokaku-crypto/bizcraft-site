@@ -99,6 +99,15 @@ var CONFIG = {
    - 받는 사람 이름 입력과 말투(친구·동기 / 선배·동료) 전환은 표지 문구와 편지 본문을 함께 바꿉니다.
    - **연령대·타깃 표현은 쓰지 않습니다.** 페이지 제목·배너·버튼 모두 `트렌디 · 감성 5종`, 클래식 페이지로 돌아가는 링크는 `클래식 · 비즈니스 10종 보기`입니다(JP: `トレンド・感性 5種` / `クラシック10種`).
 
+## 검색 등록(SEO)
+
+- `robots.txt` — 전체 허용 + `Sitemap: https://isaokaku-crypto.github.io/bizcraft-site/sitemap.xml` (2026-12-17 추가)
+- `sitemap.xml` — 4개 URL(한국어 `/`, 일본어 `/jp/`, 연하장 견본 2종). 한·일 두 페이지는 `xhtml:link` hreflang으로 서로를 가리킵니다. 페이지를 추가하면 여기에 `<url>` 한 덩어리만 더 넣고 `<lastmod>`를 갱신한 뒤 푸시하세요.
+- **구글 서치콘솔** (계정 `isao.kaku@gmail.com`) — URL 접두어 속성 `https://isaokaku-crypto.github.io/bizcraft-site/` 등록 완료(2026-12-17, GA4 `G-RE88T668S8` 자동 확인으로 소유권 통과, 별도 확인 파일 불필요). `sitemap.xml` 제출됨.
+- **네이버 서치어드바이저** — 미등록. 이 작업 환경에서는 네이버 웹 로그인이 보안 확인(문자 인식) 단계에서 막혀, 로그인 후에만 발급되는 소유 확인 토큰을 받을 수 없습니다. 사용자가 직접 로그인해 `HTML 태그` 방식을 고르면 나오는
+  `<meta name="naver-site-verification" content="..." />`
+  한 줄을 `index.html`(와 `jp/index.html`) `<head>`의 `<meta charset>` 아래에 넣고 푸시하면 확인이 끝납니다.
+
 ## 배포
 
 - **운영 URL: https://isaokaku-crypto.github.io/bizcraft-site/** (GitHub Pages, 공개 저장소 `isaokaku-crypto/bizcraft-site`, `main` / root)
